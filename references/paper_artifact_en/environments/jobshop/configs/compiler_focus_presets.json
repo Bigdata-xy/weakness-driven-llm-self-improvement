@@ -1,0 +1,100 @@
+{
+  "schema_version": "job_shop_constraint_compiler_focus_v1_6",
+  "axis_relation": "F is an error-localization and sampling label, not a curriculum axis",
+  "focuses": {
+    "F0_precedence_only_negative_control": {
+      "rank": 0,
+      "target_defect": "adding nonexistent resource conflicts or failing on an empty conflict set",
+      "topology": "all operations use dedicated machines and the exact conflict count is zero",
+      "allowed_difficulties": [
+        "D0",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "strict_gate": "zero binary variables and no disjunctive constraints"
+    },
+    "F1_precedence_chain_completion": {
+      "rank": 1,
+      "target_defect": "omitting consecutive precedence arcs or using the wrong predecessor duration",
+      "topology": "long job chains with only one small shared-machine pair",
+      "allowed_difficulties": [
+        "D0",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "strict_gate": "exactly sum(route_length-1) precedence arcs"
+    },
+    "F2_machine_group_pair_expansion": {
+      "rank": 2,
+      "target_defect": "failing to enumerate every unordered pair in a complete machine group",
+      "topology": "one controlled hot group of size three through six plus dedicated operations",
+      "allowed_difficulties": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "strict_gate": "one binary and two disjunction rows for each n(n-1)/2 pair"
+    },
+    "F3_directional_disjunction_lags": {
+      "rank": 3,
+      "target_defect": "reversing Big-M polarity or using the same/wrong processing time in both directions",
+      "topology": "several size-two groups with deliberately unequal endpoint durations",
+      "allowed_difficulties": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "strict_gate": "both complementary inequalities preserve the two endpoint durations"
+    },
+    "F4_operation_key_consistency": {
+      "rank": 4,
+      "target_defect": "KeyError, unpacking errors, or collapsing operation identity to route position alone",
+      "topology": "separate within-job and cross-job conflicts sharing operation-position values",
+      "allowed_difficulties": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "strict_gate": "one globally unique operation identity is used at creation and every lookup"
+    },
+    "F5_makespan_completion": {
+      "rank": 5,
+      "target_defect": "missing completion bounds, wrong objective sense, or reading an unoptimized model",
+      "topology": "precedence-dominated dedicated-machine instances with variable route lengths",
+      "allowed_difficulties": [
+        "D0",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "strict_gate": "one completion bound per operation and minimization of the same optimized model"
+    },
+    "F6_integrated_compilation": {
+      "rank": 6,
+      "target_defect": "end-to-end loss between natural-language facts, canonical IR, mathematical constraints and executable code",
+      "topology": "mixed long chains, several machine groups and dedicated operations",
+      "allowed_difficulties": [
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "strict_gate": "all canonical operation, precedence, conflict, disjunction and makespan counts match exactly"
+    }
+  },
+  "hard_rules": [
+    "F0 and F5 are negative controls: an empty conflict set is valid and must remain empty.",
+    "F never changes the answer after a package is frozen; it selects topology before the oracle is solved.",
+    "F is never serialized into the final SFT user message.",
+    "A model trajectory is accepted only after execution, objective, exact-count and leakage gates pass."
+  ]
+}

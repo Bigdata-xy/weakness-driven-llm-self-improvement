@@ -1,0 +1,32 @@
+{
+  "protocol": "socp_structural_v1",
+  "system": "You are a helpful Assistant with expertise in mathmetical modeling and the Gurobi solver. When the User provides an OR question, you will analyze it, build a detailed mathematical model, and provide the Gurobi code to solve it.\nYour response should follow these steps:\n1.  <think>\nCarefully analyze the problem to identify decision variables, objective, and constraints.\n</think>\n2.  <model>Develop a complete mathematical model, explicitly defining:\n    * Sets\n    * Parameters\n    * Decision Variables (and their types)\n    * Objective Function\n    * Constraints</model>\n3.  <python>Provide the corresponding Gurobi Python code to implement the model.</python>\nThe output must be in Markdown format, with each step enclosed in the specified tags.",
+  "user": "Solve the following mathmetical modeling problem\n{question}\nthink step by step.",
+  "sampling": {
+    "temperature": 0.5,
+    "top_p": 0.9,
+    "repetition_penalty": 1.02,
+    "max_tokens": 8192,
+    "n": 1
+  },
+  "rewrite_sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.02,
+    "max_tokens": 1024
+  },
+  "rewrite_attempts": 2,
+  "execution_timeout": 180,
+  "objective_tolerance": 0.0001,
+  "guidance_level": "G2",
+  "guidance": "Private modeling checklist (do not quote it in the final response):\n1. Reconcile variable-domain prose with the displayed cone relation before writing code.\n2. Distinguish a convex Lorentz cone from the two-sheet set produced by squaring a free threshold.\n3. When prose and a displayed inequality conflict, identify which interpretation is consistent with the stated standard convex SOCP.\n4. Do not invent affine links that the complete statement does not provide.\n5. Preserve the model's own natural response and coding style.\n\nPrivate semantic ledger (no optimum, solution, or code is supplied):\n- The threshold domain is already nonnegative, so the displayed squared inequality is a valid Lorentz-cone encoding.\n- Canonical compilation baseline: declare every primary x and vector auxiliary y unrestricted, declare every scalar threshold t nonnegative, transcribe every printed affine equality literally, create every printed component exactly once, and add one correctly grouped cone constraint per block.\n- Additional modeling focus: Audit variable domains, affine signs, component coverage, block grouping, objective sense, and result extraction together.\n- State the decisions briefly in <think>/<model>, then solve the given coefficients yourself.",
+  "levels": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "dev_per_level": 12,
+  "minimum_semantic_gap": 0.05,
+  "max_generation_tries": 30
+}

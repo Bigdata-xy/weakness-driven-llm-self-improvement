@@ -1,0 +1,52 @@
+{
+  "schema_version": "job_shop_implementation_profiles_v1_6",
+  "axis_relation": "C is a private trajectory-implementation diversity controller, not a problem or curriculum axis",
+  "profiles": {
+    "C0_scalar_conflict_ids": {
+      "name": "composite_operation_keys_with_scalar_conflict_ids",
+      "contract": "Use composite string operation keys and one scalar K-id for each conflict binary."
+    },
+    "C1_tuple_operation_keys": {
+      "name": "tuple_operation_keys",
+      "contract": "Use (job, operation) tuples internally and the nested unordered operation pair (a,b) as each binary key."
+    },
+    "C2_integer_index_named_vars": {
+      "name": "integer_internal_indices_with_named_variables",
+      "contract": "Use dense internal integer IDs but give every Gurobi start variable an unambiguous canonical name."
+    },
+    "C3_nested_job_dictionaries": {
+      "name": "nested_job_operation_dictionaries",
+      "contract": "Use nested dictionaries by job and operation while maintaining a separate canonical-key lookup."
+    },
+    "C4_record_driven": {
+      "name": "record_driven_model_construction",
+      "contract": "Drive variables and constraints from named operation and conflict records."
+    },
+    "C5_pair_tuple_binaries": {
+      "name": "composite_operations_with_pair_tuple_binaries",
+      "contract": "Use composite operation keys and unique unordered pair tuples directly as binary keys."
+    }
+  },
+  "selection_mix": [
+    "C0_scalar_conflict_ids",
+    "C1_tuple_operation_keys",
+    "C2_integer_index_named_vars",
+    "C3_nested_job_dictionaries",
+    "C4_record_driven",
+    "C5_pair_tuple_binaries"
+  ],
+  "training_selection_mix": [
+    "C1_tuple_operation_keys"
+  ],
+  "deferred_profiles": [
+    "C2_integer_index_named_vars",
+    "C3_nested_job_dictionaries",
+    "C5_pair_tuple_binaries"
+  ],
+  "hard_invariants": [
+    "Every implementation creates exactly one start variable per operation.",
+    "Every implementation creates exactly one binary and two complementary inequalities per conflict pair.",
+    "All implementations use one model object through optimization and output.",
+    "Implementation profiles may change code organization but never mathematical content or response style."
+  ]
+}

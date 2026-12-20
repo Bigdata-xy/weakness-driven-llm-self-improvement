@@ -1,0 +1,78 @@
+{
+  "protocol": "socp_structural_v1",
+  "at": "2026-09-25T03:33:18.792638+00:00",
+  "tests_run": 37,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "cli_checks": [
+    {
+      "command": "solve",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "verify",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "demo-probe",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "demo",
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "python_version": "3.12.12",
+  "gurobi_version": [
+    13,
+    0,
+    2
+  ],
+  "synthetic_probe_observations": 96,
+  "dev_instances": 48,
+  "test_data_kind": "synthetic_labels_and_handwritten_programs",
+  "new_model_inference": false,
+  "real_solver_execution": true,
+  "files_sha256": {
+    "README.md": "00132b4d86cafd99e961ac17e969fa78a2532c7894e17aea8e30305a2142d330",
+    "__init__.py": "d1dbd176deff5a94ad5f3dedbedfd8ab319e79b2c60a3010775d2edf6a5eda76",
+    "client.py": "26289a3e7529ec1389278b811de726a7988ffed6bfa178a832558a31e30d2b5a",
+    "config.json": "93d5198a2cd234c9261f75f05b81618dfdfa4eec0604269ae8afed8f9190caa4",
+    "environment.py": "329be322f5238cf2c21b193ec4a8ee58398468ad009f150385e2ae42dd7cb8f8",
+    "examples.py": "a653305c8723e0dc2c5e081a90552cc340410a9aaa6275409588247e8837adb1",
+    "fixtures/README.md": "c098b38f42f4fca61c838abc6da545bcbd09a22817fb540da5b20872b9dc0de1",
+    "fixtures/dev_D1.json": "9f3c3e75af7b0643534917940891195939be1aa222cde99c40bc697d5c027d1a",
+    "fixtures/dev_D2.json": "bc52c87d24dacaa5eb9f4dd710042a685cae1ddd1735ccaf94e921efb6f475ec",
+    "fixtures/dev_D3.json": "9ddf7d6b5455d6160ad7c0d1275c4a89011438c25a216361c518910c957b4c92",
+    "fixtures/dev_D4_0.json": "f798bc3ca39c065d7afbec0bd5a02a97a826cd3687e22da5de4726a63c9f6ff8",
+    "fixtures/dev_D4_1.json": "6cea70b88fd20f460f70aaa841804ad1db31abcca6fe1b3ba118e216195e2bd8",
+    "implementation/__init__.py": "8d729ae32cd167bdb227dfbd5d2b16cacd76416523f269e5d4242d86d9e338d6",
+    "implementation/canonical.py": "5cf654be2e1e472dd59a9817649f642a502ca95f5252d59de36bf7d86a5f9dd0",
+    "implementation/common.py": "12c6636e64554ebfbf662dda24afdaaef77c288814e8089588c30b1c23248996",
+    "implementation/generator.py": "64f748e9960d56d7fd4f82b09c99709e4c6f87511aead64116afb5b438261831",
+    "implementation/guidance.py": "0c07169d5d3bd9eeb6c938461278983b514af946832ca1f9379279cfe86e09a6",
+    "implementation/protected.py": "7d6d7e12cd813a554588fba710fa46e24815230264e2fcd9e8d57350d6909172",
+    "implementation/reference.py": "93163f99ddaa60748b7e2e44844716dd0c6003e378185ca05a63692b2564947a",
+    "implementation/renderer.py": "cfd1373392ae1a5b38c5721a33c575f09b13c57865ffc6b3eae46d8790eb183a",
+    "implementation/solver.py": "ebbdd1323b9cd7ae13311f1edc3c9d27f4657d41c52a6a72c05ffb26b99d7c32",
+    "implementation/validate.py": "a611abb93342856f3667178542cf2edc4da7297250fc0b75ab1cbdd8b94c0ea3",
+    "raw_execution.py": "0de5add05bb2074e003b344184914f9eb5994c602a75771e97c721dd6d203745",
+    "requirements.txt": "9401248abbf76e319d0ada68ec58a5e35ee96a306b77b56b13384d4e8899ace5",
+    "rewriting.py": "c6db29ad6eb5c0f0293fc8654b4ca658deb260be8cd3116688eb98cbc3850b58",
+    "run.py": "d2826bfea1f4f43b82cc9021d071b56c550171656f6fac66cddeb1710e098f8c",
+    "run_checks.py": "59c0a6ee3abde20e5f52bc46cbd6e1eb939e74d310b69e65529a51d439a67cd8",
+    "test_environment.py": "e8e3acdc6fd96f4a1eaf35920b068f42b507dc41c6c111f69cf57156ef1a8681"
+  },
+  "detached_copy_test": {
+    "passed": true,
+    "pythonpath_cleared": true,
+    "source_tree_outside_working_directory": true,
+    "only_socp_directory_copied": true
+  }
+}

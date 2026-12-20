@@ -1,0 +1,90 @@
+{
+  "schema_version": "job_shop_background_profiles_v1",
+  "profiles": {
+    "manufacturing_orders": {
+      "weight": 1,
+      "entity": "job",
+      "operation": "operation",
+      "resource": "machine",
+      "context": "A manufacturing workshop must schedule customer jobs on fixed machines.",
+      "contexts": [
+        "A manufacturing workshop must schedule customer jobs on fixed machines.",
+        "A production facility needs to coordinate customer jobs across shared machines.",
+        "A component workshop is planning the timing of jobs that use common machinery.",
+        "A factory must arrange several routed jobs on its available machines.",
+        "A manufacturing team is assigning ordered job operations to shared machines."
+      ]
+    },
+    "print_shop_orders": {
+      "weight": 0,
+      "entity": "print order",
+      "operation": "production step",
+      "resource": "workstation",
+      "context": "A print shop must coordinate several orders across shared workstations.",
+      "contexts": [
+        "A print shop must coordinate several orders across shared workstations.",
+        "A commercial printer needs to schedule orders that visit common workstations.",
+        "A printing facility is arranging production steps on shared equipment.",
+        "A print room must time multiple ordered jobs across its workstations.",
+        "A printing team needs a schedule for orders using the same production stations."
+      ]
+    },
+    "maintenance_work_orders": {
+      "weight": 0,
+      "entity": "work order",
+      "operation": "maintenance step",
+      "resource": "service bay",
+      "context": "A maintenance center must process work orders through shared service bays.",
+      "contexts": [
+        "A maintenance center must process work orders through shared service bays.",
+        "A service facility needs to schedule repair orders across common bays.",
+        "A maintenance depot is arranging ordered tasks on shared service stations.",
+        "A repair center must coordinate work orders that compete for the same bays.",
+        "A technical service team needs a timetable for jobs using shared facilities."
+      ]
+    },
+    "laboratory_batches": {
+      "weight": 0,
+      "entity": "batch",
+      "operation": "laboratory stage",
+      "resource": "instrument",
+      "context": "A laboratory must schedule sample batches on shared instruments.",
+      "contexts": [
+        "A laboratory must schedule sample batches on shared instruments.",
+        "A research lab needs to coordinate batches that visit common instruments.",
+        "An analytical facility is arranging ordered sample stages on shared equipment.",
+        "A laboratory team must time multiple batches across its instruments.",
+        "A testing lab needs a schedule for sample workflows using common devices."
+      ]
+    },
+    "training_programs": {
+      "weight": 0,
+      "entity": "training program",
+      "operation": "session",
+      "resource": "training resource",
+      "context": "A training department must coordinate programs using shared rooms and equipment.",
+      "contexts": [
+        "A training department must coordinate programs using shared rooms and equipment.",
+        "A learning center needs to schedule programs across common training resources.",
+        "An education team is arranging ordered sessions that share rooms and equipment.",
+        "A training facility must coordinate several programs on limited resources.",
+        "A course provider needs a timetable for programs using shared facilities."
+      ]
+    },
+    "packaging_orders": {
+      "weight": 0,
+      "entity": "packaging order",
+      "operation": "packaging stage",
+      "resource": "packaging line",
+      "context": "A packaging facility must schedule orders across shared packaging lines.",
+      "contexts": [
+        "A packaging facility must schedule orders across shared packaging lines.",
+        "A packing center needs to coordinate orders that use common lines.",
+        "A packaging plant is arranging ordered stages on shared equipment.",
+        "A fulfillment facility must time multiple orders across its packaging lines.",
+        "A packing team needs a schedule for orders competing for shared lines."
+      ]
+    }
+  },
+  "mapping_invariant": "Background substitution changes labels and context only; all numbers and mathematical relations remain frozen."
+}

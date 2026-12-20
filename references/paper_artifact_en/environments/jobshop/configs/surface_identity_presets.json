@@ -1,0 +1,22 @@
+{
+  "schema_version": "job_shop_surface_identity_v1_6",
+  "axis_relation": "I uses fixed zero-based Job/Operation labels",
+  "selection_owner": "deterministic_surface_renderer",
+  "profiles": {
+    "I0_canonical_zero_based": {
+      "name": "canonical_zero_based",
+      "description": "Canonical Jj_Oo keys and zero-based job/operation labels.",
+      "key_style": "canonical",
+      "row_order": "route"
+    }
+  },
+  "exposure_profile_mix": {
+    "EB": [
+      "I0_canonical_zero_based"
+    ]
+  },
+  "hard_invariants": [
+    "Every surface alias maps bijectively to exactly one canonical operation.",
+    "Changing I never changes jobs, durations, precedence, conflicts, machines, Big-M or the oracle."
+  ]
+}

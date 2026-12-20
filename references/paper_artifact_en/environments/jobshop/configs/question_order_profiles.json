@@ -1,0 +1,13 @@
+{
+  "schema_version": "job_shop_question_order_profiles_v1_6",
+  "profiles": {
+    "O0_context_data_precedence_machine_objective": [
+      "context",
+      "operation_data",
+      "precedence",
+      "machine_capacity",
+      "objective"
+    ]
+  },
+  "invariant": "Block order is fixed: context, operation data, precedence, machine capacity, and objective."
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": "job_shop_structural_difficulty_v1_8",
+  "axis_id": "D",
+  "selection_owner": "deterministic_curriculum_script",
+  "complexity_score": {
+    "formula": "operations + 0.6*conflict_pairs + 2*longest_job_chain + 1.5*resource_load_proxy",
+    "purpose": "Make adjacent D levels monotone on a composite structural measure instead of relying on labels alone."
+  },
+  "levels": {
+    "D0": {
+      "rank": 0,
+      "role": "minimal_complete",
+      "job_count": [
+        2,
+        2
+      ],
+      "operations_per_job": [
+        2,
+        2
+      ],
+      "machine_count": [
+        2,
+        2
+      ],
+      "duration_range": [
+        1,
+        4
+      ],
+      "hot_machine_share": 0.35,
+      "repeat_machine_probability": 0.0,
+      "complexity_score_range": [
+        0.0,
+        16.0
+      ],
+      "description": "Minimal complete precedence and same-machine disjunctive structure"
+    },
+    "D1": {
+      "rank": 1,
+      "role": "small_boundary",
+      "job_count": [
+        3,
+        3
+      ],
+      "operations_per_job": [
+        2,
+        2
+      ],
+      "machine_count": [
+        2,
+        3
+      ],
+      "duration_range": [
+        1,
+        6
+      ],
+      "hot_machine_share": 0.4,
+      "repeat_machine_probability": 0.0,
+      "complexity_score_range": [
+        11.0,
+        25.0
+      ],
+      "description": "Small-scale capability boundary occasionally reached by the base model"
+    },
+    "D2": {
+      "rank": 2,
+      "role": "scheduling_lower_middle",
+      "job_count": [
+        3,
+        4
+      ],
+      "operations_per_job": [
+        2,
+        3
+      ],
+      "machine_count": [
+        3,
+        4
+      ],
+      "duration_range": [
+        1,
+        8
+      ],
+      "hot_machine_share": 0.42,
+      "repeat_machine_probability": 0.0,
+      "complexity_score_range": [
+        15.0,
+        42.0
+      ],
+      "description": "Medium-scale structure with variable-length chains and moderate conflict density"
+    },
+    "D3": {
+      "rank": 3,
+      "role": "scheduling_deep_chain_mode",
+      "job_count": [
+        2,
+        4
+      ],
+      "operations_per_job": [
+        3,
+        7
+      ],
+      "machine_count": [
+        3,
+        5
+      ],
+      "duration_range": [
+        1,
+        10
+      ],
+      "hot_machine_share": 0.45,
+      "repeat_machine_probability": 0.05,
+      "complexity_score_range": [
+        22.0,
+        78.0
+      ],
+      "description": "Deep-chain structure with fewer jobs, 3 to 7 operations per job, and non-unit processing times"
+    },
+    "D4": {
+      "rank": 4,
+      "role": "scheduling_wide_unit_duration_mode",
+      "job_count": [
+        4,
+        7
+      ],
+      "operations_per_job": [
+        2,
+        2
+      ],
+      "machine_count": [
+        2,
+        5
+      ],
+      "duration_range": [
+        1,
+        1
+      ],
+      "hot_machine_share": 0.55,
+      "repeat_machine_probability": 0.0,
+      "complexity_score_range": [
+        15.0,
+        75.0
+      ],
+      "description": "Wide unit-duration structure with 4 to 7 jobs, exactly 2 operations per job, and heavily shared machine groups"
+    },
+    "D5": {
+      "rank": 5,
+      "role": "controlled_extrapolation",
+      "job_count": [
+        4,
+        7
+      ],
+      "operations_per_job": [
+        3,
+        7
+      ],
+      "machine_count": [
+        5,
+        7
+      ],
+      "duration_range": [
+        1,
+        12
+      ],
+      "hot_machine_share": 0.5,
+      "repeat_machine_probability": 0.1,
+      "complexity_score_range": [
+        35.0,
+        160.0
+      ],
+      "shape_modes": {
+        "wide": {
+          "job_count": [
+            7,
+            7
+          ],
+          "operations_per_job": [
+            3,
+            4
+          ],
+          "machine_count": [
+            5,
+            7
+          ]
+        },
+        "deep": {
+          "job_count": [
+            4,
+            4
+          ],
+          "operations_per_job": [
+            7,
+            7
+          ],
+          "machine_count": [
+            5,
+            7
+          ]
+        },
+        "mixed": {
+          "job_count": [
+            6,
+            6
+          ],
+          "operations_per_job": [
+            5,
+            5
+          ],
+          "machine_count": [
+            5,
+            7
+          ]
+        }
+      },
+      "description": "Controlled extrapolation level for transfer-limit and exit assessment"
+    }
+  },
+  "global_invariants": [
+    "at least two jobs",
+    "at least two operations per job",
+    "positive integer processing times",
+    "P0/P2 have one fixed machine per operation; P1/P3 use an explicit conflict graph without machine IDs",
+    "within-job operation order is a chain",
+    "F0/F5 have zero conflict pairs; all other focuses have at least one conflict pair",
+    "P0 derives every unordered same-machine pair; P1/P3 preserve exactly the stated explicit pairs; P2 verifies both views are equal",
+    "safe Big-M equals the sum of all processing times",
+    "generated complexity score lies inside its declared D band"
+  ]
+}

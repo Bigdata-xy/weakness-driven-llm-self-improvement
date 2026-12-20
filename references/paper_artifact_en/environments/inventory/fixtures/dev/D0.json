@@ -1,0 +1,1782 @@
+[
+  {
+    "id": "dev_math_inventory_D0_000__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "Several clinics are preparing for a regional health campaign and start with varying stocks of necessary supplies. A coordinator can move supplies between the clinics beforehand.\n\nThe figures below detail what each clinic currently has and what it requires for the upcoming period.\n\nCurrent quantities:\n- Clinic 1: 275 clinical supply units.\n- Clinic 2: 265 clinical supply units.\n- Clinic 3: 62 clinical supply units.\n- Clinic 4: 447 clinical supply units.\n\nNeeded quantities for the coming period:\n- Clinic 1: 140 units needed.\n- Clinic 2: 169 units needed.\n- Clinic 3: 408 units needed.\n- Clinic 4: 37 units needed.\n\nTransferring one unit along a directed route incurs the specified cost. The full asymmetric cost table is provided, with each row indicating the route’s origin.\n\n- From Clinic 1: to Clinic 2 costs 21, to Clinic 3 costs 26, and to Clinic 4 costs 15.\n- From Clinic 2: to Clinic 1 costs 24, to Clinic 3 costs 21, and to Clinic 4 costs 10.\n- From Clinic 3: to Clinic 1 costs 24, to Clinic 2 costs 16, and to Clinic 4 costs 10.\n- From Clinic 4: to Clinic 1 costs 41, to Clinic 2 costs 33, and to Clinic 3 costs 38.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the minimum total transfer cost to ensure each clinic has its required quantity for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728000000-000",
+        "seed": 993728000000,
+        "difficulty": "D0",
+        "surface_mode": "P1_separate_inventory_and_need_rows",
+        "compiler_focus": "F0_minimum_inventory_slack",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 275,
+            "minimum_inventory": 140
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 265,
+            "minimum_inventory": 169
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 62,
+            "minimum_inventory": 408
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 447,
+            "minimum_inventory": 37
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 21
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 26
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 15
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 24
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 21
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 10
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 24
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 16
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 10
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 41
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 33
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 38
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "a85bc24a2a0cbf4b7f0be5dace94f5687251ca337e3f744ddee7fdf8dd306bd7",
+          "total_slack": 295,
+          "location_count": 4,
+          "multi_hop_required": false,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728000000-000",
+        "parameter_sha256": "a85bc24a2a0cbf4b7f0be5dace94f5687251ca337e3f744ddee7fdf8dd306bd7",
+        "status": "OPTIMAL",
+        "objective_value": 9896,
+        "direct_only_objective": 9896,
+        "multi_hop_required": false,
+        "transshipment_nodes": [],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 2,
+            "amount": 135
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "amount": 96
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "amount": 115
+          }
+        ],
+        "final_inventory": {
+          "0": 140,
+          "1": 169,
+          "2": 408,
+          "3": 332
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_001__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A medical company manages several warehouses with varying inventory levels. The network can adjust these inventories to meet each site’s demand.\n\nThe tables below indicate the current inventory at each site and the quantity required for the upcoming period.\n\n- Distribution Center 1 currently has 213 treatment supply units available but needs 175 units for local use.\n- Distribution Center 2 currently has 76 treatment supply units available but needs 448 units for local use.\n- Distribution Center 3 currently has 395 treatment supply units available but needs 196 units for local use.\n- Distribution Center 4 currently has 481 treatment supply units available but needs 335 units for local use.\n\nTransferring one unit along a route incurs a specified cost. The full cost table is provided, with origins listed in each row.\n\n- From Center 1: to Center 2 costs 41, to Center 3 costs 3, and to Center 4 costs 3.\n- From Center 2: to Center 1 costs 12, to Center 3 costs 14, and to Center 4 costs 37.\n- From Center 3: to Center 1 costs 23, to Center 2 costs 3, and to Center 4 costs 26.\n- From Center 4: to Center 1 costs 41, to Center 2 costs 8, and to Center 3 costs 24.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nDetermine the minimum total transfer cost to ensure each site has its required amount for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728001000-000",
+        "seed": 993728001000,
+        "difficulty": "D0",
+        "surface_mode": "P0_combined_inventory_rows",
+        "compiler_focus": "F2_directed_cost_orientation",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 213,
+            "minimum_inventory": 175
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 76,
+            "minimum_inventory": 448
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 395,
+            "minimum_inventory": 196
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 481,
+            "minimum_inventory": 335
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 41
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 3
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 3
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 12
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 14
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 37
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 23
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 3
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 26
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 41
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 8
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 24
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "a01882378ed6a5a2ccef4c9eaf97a669443104e367eba3f64bbe979139a8bf75",
+          "total_slack": 11,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728001000-000",
+        "parameter_sha256": "a01882378ed6a5a2ccef4c9eaf97a669443104e367eba3f64bbe979139a8bf75",
+        "status": "OPTIMAL",
+        "objective_value": 1905,
+        "direct_only_objective": 2872,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          2
+        ],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 2,
+            "amount": 38
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "amount": 237
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "amount": 135
+          }
+        ],
+        "final_inventory": {
+          "0": 175,
+          "1": 448,
+          "2": 196,
+          "3": 346
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_002__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A healthcare organization manages several facilities with varying inventories of essential medical supplies. These supplies need to be redistributed so each facility meets its required inventory level for the upcoming period.\n\nEach facility's current inventory and its required amount for the next period are listed below.\n\nCurrent quantities:\n- Facility 1: 10 care supply units.\n- Facility 2: 391 care supply units.\n- Facility 3: 459 care supply units.\n- Facility 4: 396 care supply units.\n\nNeeded quantities for the coming period:\n- Facility 1: 222 units needed.\n- Facility 2: 341 units needed.\n- Facility 3: 197 units needed.\n- Facility 4: 97 units needed.\n\nTransferring one unit along a specific route incurs a particular cost. The detailed cost matrix, with origins listed in rows, is provided below.\n\n- From Facility 1: to Facility 2 costs 25, to Facility 3 costs 10, and to Facility 4 costs 47.\n- From Facility 2: to Facility 1 costs 3, to Facility 3 costs 27, and to Facility 4 costs 34.\n- From Facility 3: to Facility 1 costs 12, to Facility 2 costs 45, and to Facility 4 costs 36.\n- From Facility 4: to Facility 1 costs 40, to Facility 2 costs 1, and to Facility 3 costs 46.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nFind the minimal total transfer cost to ensure all facilities have their required inventory.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728002051-001",
+        "seed": 993728002051,
+        "difficulty": "D0",
+        "surface_mode": "P1_separate_inventory_and_need_rows",
+        "compiler_focus": "F4_multi_hop_leg_accounting",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 10,
+            "minimum_inventory": 222
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 391,
+            "minimum_inventory": 341
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 459,
+            "minimum_inventory": 197
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 396,
+            "minimum_inventory": 97
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 25
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 10
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 47
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 3
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 27
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 34
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 12
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 45
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 36
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 40
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 1
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 46
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 1,
+          "parameter_sha256": "107a34d76b9df91476442e70eee58ca71e93cf36d4a2cdac1fbf9a330a98ebea",
+          "total_slack": 399,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728002051-001",
+        "parameter_sha256": "107a34d76b9df91476442e70eee58ca71e93cf36d4a2cdac1fbf9a330a98ebea",
+        "status": "OPTIMAL",
+        "objective_value": 798,
+        "direct_only_objective": 2094,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          1
+        ],
+        "transfers": [
+          {
+            "source": 1,
+            "destination": 0,
+            "amount": 212
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "amount": 162
+          }
+        ],
+        "final_inventory": {
+          "0": 222,
+          "1": 341,
+          "2": 459,
+          "3": 234
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_003__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A vaccination campaign involves storing doses in multiple cities with varying needs for the upcoming period. The cold-chain logistics manager has the flexibility to redistribute the doses before the campaign begins.\n\nThe given data outlines the current inventory levels and the required quantities for each city during the period.\n\n- City 1 currently has 432 vaccine doses available but needs 6 units for local use.\n- City 2 currently has 289 vaccine doses available but needs 157 units for local use.\n- City 3 currently has 49 vaccine doses available but needs 173 units for local use.\n- City 4 currently has 33 vaccine doses available but needs 84 units for local use.\n\nThe cost to transfer one unit along each directed route is specified. A full asymmetric cost table is provided, with each row indicating the starting location of the route.\n\n- From City 1: to City 2 costs 20, to City 3 costs 40, and to City 4 costs 1.\n- From City 2: to City 1 costs 17, to City 3 costs 21, and to City 4 costs 30.\n- From City 3: to City 1 costs 2, to City 2 costs 27, and to City 4 costs 24.\n- From City 4: to City 1 costs 34, to City 2 costs 30, and to City 3 costs 3.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the minimum total transfer cost to ensure each city meets its required quantity for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728003000-006",
+        "seed": 993728003000,
+        "difficulty": "D0",
+        "surface_mode": "P0_combined_inventory_rows",
+        "compiler_focus": "F0_minimum_inventory_slack",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 432,
+            "minimum_inventory": 6
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 289,
+            "minimum_inventory": 157
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 49,
+            "minimum_inventory": 173
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 33,
+            "minimum_inventory": 84
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 20
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 40
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 1
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 17
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 21
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 30
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 2
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 27
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 24
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 34
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 30
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 3
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 6,
+          "parameter_sha256": "84436ab4f22bb16ab683c9fcbde62118ef832baa237951ea3e696f74172d7429",
+          "total_slack": 383,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728003000-006",
+        "parameter_sha256": "84436ab4f22bb16ab683c9fcbde62118ef832baa237951ea3e696f74172d7429",
+        "status": "OPTIMAL",
+        "objective_value": 547,
+        "direct_only_objective": 2655,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          3
+        ],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 3,
+            "amount": 175
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "amount": 124
+          }
+        ],
+        "final_inventory": {
+          "0": 257,
+          "1": 289,
+          "2": 173,
+          "3": 84
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_004__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "Multiple regional warehouses commence a planning cycle with differing initial stock levels of a shared supply. Transfers are available to meet each warehouse’s operating requirement for the upcoming period.\n\nThe tables below indicate the current stock available and the required amount for each location during the next period.\n\nCurrent quantities:\n- Warehouse 1: 400 supply units.\n- Warehouse 2: 334 supply units.\n- Warehouse 3: 203 supply units.\n- Warehouse 4: 153 supply units.\n\nNeeded quantities for the coming period:\n- Warehouse 1: 79 units needed.\n- Warehouse 2: 165 units needed.\n- Warehouse 3: 19 units needed.\n- Warehouse 4: 437 units needed.\n\nTransferring one unit along a directed route incurs the listed cost, as shown in the provided asymmetric cost matrix, with each row identifying the route origin.\n\n- From Warehouse 1: to Warehouse 2 costs 11, to Warehouse 3 costs 9, and to Warehouse 4 costs 11.\n- From Warehouse 2: to Warehouse 1 costs 39, to Warehouse 3 costs 20, and to Warehouse 4 costs 22.\n- From Warehouse 3: to Warehouse 1 costs 26, to Warehouse 2 costs 9, and to Warehouse 4 costs 9.\n- From Warehouse 4: to Warehouse 1 costs 48, to Warehouse 2 costs 31, and to Warehouse 3 costs 29.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nDetermine the minimum total transfer cost to ensure each location has its required amount by the end of the period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728004017-000",
+        "seed": 993728004017,
+        "difficulty": "D0",
+        "surface_mode": "P1_separate_inventory_and_need_rows",
+        "compiler_focus": "F1_node_balance_direction",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 400,
+            "minimum_inventory": 79
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 334,
+            "minimum_inventory": 165
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 203,
+            "minimum_inventory": 19
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 153,
+            "minimum_inventory": 437
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 11
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 9
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 11
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 39
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 20
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 22
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 26
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 9
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 9
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 48
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 31
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 29
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "279610bc9fddd9211b5666c6c646e405b0c3a75d9b7aadc7c0e564b46711630e",
+          "total_slack": 390,
+          "location_count": 4,
+          "multi_hop_required": false,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728004017-000",
+        "parameter_sha256": "279610bc9fddd9211b5666c6c646e405b0c3a75d9b7aadc7c0e564b46711630e",
+        "status": "OPTIMAL",
+        "objective_value": 2756,
+        "direct_only_objective": 2756,
+        "multi_hop_required": false,
+        "transshipment_nodes": [],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 3,
+            "amount": 100
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "amount": 184
+          }
+        ],
+        "final_inventory": {
+          "0": 300,
+          "1": 334,
+          "2": 19,
+          "3": 437
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_005__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A pharmaceutical inventory is distributed unevenly across various health departments. Planners aim to reallocate units to ensure each department meets its projected demand for the upcoming period.\n\nThe table below specifies the current inventory levels and the minimum required amounts for each department.\n\n- Region 1 currently has 356 medicine units available but needs 455 units for local use.\n- Region 2 currently has 250 medicine units available but needs 120 units for local use.\n- Region 3 currently has 395 medicine units available but needs 446 units for local use.\n- Region 4 currently has 325 medicine units available but needs 287 units for local use.\n\nTransferring one unit along a specified route incurs a defined cost, as shown in the given asymmetric cost table, with each row indicating the route’s starting point.\n\n- From Region 1: to Region 2 costs 18, to Region 3 costs 10, and to Region 4 costs 40.\n- From Region 2: to Region 1 costs 46, to Region 3 costs 39, and to Region 4 costs 2.\n- From Region 3: to Region 1 costs 43, to Region 2 costs 15, and to Region 4 costs 36.\n- From Region 4: to Region 1 costs 2, to Region 2 costs 3, and to Region 3 costs 41.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the minimum total transfer cost to ensure each department has its required amount.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728005017-000",
+        "seed": 993728005017,
+        "difficulty": "D0",
+        "surface_mode": "P0_combined_inventory_rows",
+        "compiler_focus": "F3_complete_arc_domain",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 356,
+            "minimum_inventory": 455
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 250,
+            "minimum_inventory": 120
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 395,
+            "minimum_inventory": 446
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 325,
+            "minimum_inventory": 287
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 18
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 10
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 40
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 46
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 39
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 2
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 43
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 15
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 36
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 2
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 3
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 41
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "5a3965da177f283313aad86f676e8ad62c475def4a508f00ffbb125b35aa4000",
+          "total_slack": 18,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728005017-000",
+        "parameter_sha256": "5a3965da177f283313aad86f676e8ad62c475def4a508f00ffbb125b35aa4000",
+        "status": "OPTIMAL",
+        "objective_value": 1034,
+        "direct_only_objective": 4871,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          0,
+          3
+        ],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 2,
+            "amount": 51
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "amount": 112
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "amount": 150
+          }
+        ],
+        "final_inventory": {
+          "0": 455,
+          "1": 138,
+          "2": 446,
+          "3": 287
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_006__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "Multiple regional warehouses commence a planning cycle with varying initial supplies of a shared item. Transfers are feasible to meet each warehouse’s operational requirement.\n\nTables below detail the current inventory at each location and the quantity required for the upcoming period.\n\nCurrent quantities:\n- Warehouse 1: 131 supply units.\n- Warehouse 2: 342 supply units.\n- Warehouse 3: 264 supply units.\n- Warehouse 4: 300 supply units.\n\nNeeded quantities for the coming period:\n- Warehouse 1: 176 units needed.\n- Warehouse 2: 28 units needed.\n- Warehouse 3: 142 units needed.\n- Warehouse 4: 280 units needed.\n\nTransferring one unit along a specified route incurs a specific cost. An asymmetric cost table is provided, listing routes by origin.\n\n- From Warehouse 1: to Warehouse 2 costs 27, to Warehouse 3 costs 39, and to Warehouse 4 costs 40.\n- From Warehouse 2: to Warehouse 1 costs 7, to Warehouse 3 costs 29, and to Warehouse 4 costs 30.\n- From Warehouse 3: to Warehouse 1 costs 12, to Warehouse 2 costs 22, and to Warehouse 4 costs 35.\n- From Warehouse 4: to Warehouse 1 costs 8, to Warehouse 2 costs 18, and to Warehouse 3 costs 30.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nDetermine the minimum total transfer cost to ensure each location meets its requirement for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728006034-000",
+        "seed": 993728006034,
+        "difficulty": "D0",
+        "surface_mode": "P1_separate_inventory_and_need_rows",
+        "compiler_focus": "F6_integrated_transshipment_compilation",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 131,
+            "minimum_inventory": 176
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 342,
+            "minimum_inventory": 28
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 264,
+            "minimum_inventory": 142
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 300,
+            "minimum_inventory": 280
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 27
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 39
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 40
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 7
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 29
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 30
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 12
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 22
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 35
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 8
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 18
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 30
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "d4b68bc24e08197e7ee0568e21dd341e86118695e162ae98586c540b0e3beca2",
+          "total_slack": 411,
+          "location_count": 4,
+          "multi_hop_required": false,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728006034-000",
+        "parameter_sha256": "d4b68bc24e08197e7ee0568e21dd341e86118695e162ae98586c540b0e3beca2",
+        "status": "OPTIMAL",
+        "objective_value": 315,
+        "direct_only_objective": 315,
+        "multi_hop_required": false,
+        "transshipment_nodes": [],
+        "transfers": [
+          {
+            "source": 1,
+            "destination": 0,
+            "amount": 45
+          }
+        ],
+        "final_inventory": {
+          "0": 176,
+          "1": 297,
+          "2": 264,
+          "3": 300
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_007__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A regional grain network is planning to redistribute stored supplies before the next demand period. Each region must maintain a certain reserve level and can exchange units with other regions.\n\nThe following figures indicate the current inventory levels and the required reserves for each location during the upcoming period.\n\n- Region 1 currently has 182 grain units available but needs 228 units for local use.\n- Region 2 currently has 285 grain units available but needs 18 units for local use.\n- Region 3 currently has 254 grain units available but needs 290 units for local use.\n- Region 4 currently has 449 grain units available but needs 258 units for local use.\n\nTransferring one unit along a route incurs a specific cost, as shown in the provided asymmetric cost table with origins listed in each row. Transfers may pass through intermediate locations, with each leg charged accordingly.\n\n- From Region 1: to Region 2 costs 37, to Region 3 costs 39, and to Region 4 costs 25.\n- From Region 2: to Region 1 costs 49, to Region 3 costs 3, and to Region 4 costs 10.\n- From Region 3: to Region 1 costs 1, to Region 2 costs 36, and to Region 4 costs 4.\n- From Region 4: to Region 1 costs 6, to Region 2 costs 38, and to Region 3 costs 25.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nDetermine the minimum total transfer cost to ensure each location meets its reserve requirement.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728007017-006",
+        "seed": 993728007017,
+        "difficulty": "D0",
+        "surface_mode": "P0_combined_inventory_rows",
+        "compiler_focus": "F0_minimum_inventory_slack",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 182,
+            "minimum_inventory": 228
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 285,
+            "minimum_inventory": 18
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 254,
+            "minimum_inventory": 290
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 449,
+            "minimum_inventory": 258
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 37
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 39
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 25
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 49
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 3
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 10
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 1
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 36
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 4
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 6
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 38
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 25
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 6,
+          "parameter_sha256": "a8114373ead9e9a5e9070ba86ee9d7a1e22b8e6692c2fcb589edee044977d3e0",
+          "total_slack": 376,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728007017-006",
+        "parameter_sha256": "a8114373ead9e9a5e9070ba86ee9d7a1e22b8e6692c2fcb589edee044977d3e0",
+        "status": "OPTIMAL",
+        "objective_value": 292,
+        "direct_only_objective": 384,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          2
+        ],
+        "transfers": [
+          {
+            "source": 1,
+            "destination": 2,
+            "amount": 82
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "amount": 46
+          }
+        ],
+        "final_inventory": {
+          "0": 228,
+          "1": 203,
+          "2": 290,
+          "3": 449
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_008__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A healthcare company manages multiple facilities with varying levels of medical supplies. The network can redistribute these supplies to meet each facility's upcoming demand.\n\nThe table below indicates the current supply at each location and its required amount for the upcoming period.\n\nCurrent quantities:\n- Distribution Center 1: 125 treatment supply units.\n- Distribution Center 2: 35 treatment supply units.\n- Distribution Center 3: 398 treatment supply units.\n- Distribution Center 4: 494 treatment supply units.\n\nNeeded quantities for the coming period:\n- Distribution Center 1: 32 units needed.\n- Distribution Center 2: 450 units needed.\n- Distribution Center 3: 198 units needed.\n- Distribution Center 4: 331 units needed.\n\nTransporting one unit along a specified route incurs a particular cost. The full asymmetric cost table is provided, with each row indicating the origin of the route.\n\n- From Center 1: to Center 2 costs 33, to Center 3 costs 28, and to Center 4 costs 38.\n- From Center 2: to Center 1 costs 26, to Center 3 costs 16, and to Center 4 costs 26.\n- From Center 3: to Center 1 costs 29, to Center 2 costs 24, and to Center 4 costs 29.\n- From Center 4: to Center 1 costs 25, to Center 2 costs 20, and to Center 3 costs 15.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the minimum total transportation cost to ensure each facility has the required amount of supplies for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728008000-000",
+        "seed": 993728008000,
+        "difficulty": "D0",
+        "surface_mode": "P1_separate_inventory_and_need_rows",
+        "compiler_focus": "F2_directed_cost_orientation",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 125,
+            "minimum_inventory": 32
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 35,
+            "minimum_inventory": 450
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 398,
+            "minimum_inventory": 198
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 494,
+            "minimum_inventory": 331
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 33
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 28
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 38
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 26
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 16
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 26
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 29
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 24
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 29
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 25
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 20
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 15
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "9b3ad134bd35e74bcf6ceabf3f86be4c8065f0689f3370fd9a62d01086ebdc77",
+          "total_slack": 41,
+          "location_count": 4,
+          "multi_hop_required": false,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728008000-000",
+        "parameter_sha256": "9b3ad134bd35e74bcf6ceabf3f86be4c8065f0689f3370fd9a62d01086ebdc77",
+        "status": "OPTIMAL",
+        "objective_value": 9776,
+        "direct_only_objective": 9776,
+        "multi_hop_required": false,
+        "transshipment_nodes": [],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 1,
+            "amount": 52
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "amount": 200
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "amount": 163
+          }
+        ],
+        "final_inventory": {
+          "0": 73,
+          "1": 450,
+          "2": 198,
+          "3": 331
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_009__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A logistics firm manages stock across international warehouses with varying current levels. The firm’s planner can transfer units between these warehouses before fulfilling orders.\n\nThe following details show the current stock and the required levels at each location for the upcoming period.\n\n- Warehouse 1 currently has 384 product units available but needs 187 units for local use.\n- Warehouse 2 currently has 307 product units available but needs 316 units for local use.\n- Warehouse 3 currently has 333 product units available but needs 136 units for local use.\n- Warehouse 4 currently has 66 product units available but needs 339 units for local use.\n\nTransferring one unit along a specific route incurs the given cost. The full cost table is provided, listing routes from each origin.\n\n- From Warehouse 1: to Warehouse 2 costs 46, to Warehouse 3 costs 1, and to Warehouse 4 costs 48.\n- From Warehouse 2: to Warehouse 1 costs 22, to Warehouse 3 costs 14, and to Warehouse 4 costs 37.\n- From Warehouse 3: to Warehouse 1 costs 30, to Warehouse 2 costs 1, and to Warehouse 4 costs 30.\n- From Warehouse 4: to Warehouse 1 costs 44, to Warehouse 2 costs 4, and to Warehouse 3 costs 46.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the least total transfer cost to ensure each location meets its required level.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728009034-001",
+        "seed": 993728009034,
+        "difficulty": "D0",
+        "surface_mode": "P0_combined_inventory_rows",
+        "compiler_focus": "F5_index_cost_consistency",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 384,
+            "minimum_inventory": 187
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 307,
+            "minimum_inventory": 316
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 333,
+            "minimum_inventory": 136
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 66,
+            "minimum_inventory": 339
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 46
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 1
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 48
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 22
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 14
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 37
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 30
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 1
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 30
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 44
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 4
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 46
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 1,
+          "parameter_sha256": "fed97e7508bbb21a3bcee3c9d2b548d0988d24d8aaa0845b3bbd94b0104b63f7",
+          "total_slack": 112,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728009034-001",
+        "parameter_sha256": "fed97e7508bbb21a3bcee3c9d2b548d0988d24d8aaa0845b3bbd94b0104b63f7",
+        "status": "OPTIMAL",
+        "objective_value": 8284,
+        "direct_only_objective": 9729,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          2
+        ],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 2,
+            "amount": 85
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "amount": 9
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "amount": 273
+          }
+        ],
+        "final_inventory": {
+          "0": 299,
+          "1": 316,
+          "2": 136,
+          "3": 339
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_010__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A healthcare provider manages multiple facilities with varying stock levels of medical supplies. The system can reallocate these supplies to meet each facility’s demand for the upcoming period.\n\nThe following data indicate the current stock at each location and the quantity each needs for the upcoming period.\n\nCurrent quantities:\n- Distribution Center 1: 435 treatment supply units.\n- Distribution Center 2: 388 treatment supply units.\n- Distribution Center 3: 170 treatment supply units.\n- Distribution Center 4: 454 treatment supply units.\n\nNeeded quantities for the coming period:\n- Distribution Center 1: 59 units needed.\n- Distribution Center 2: 418 units needed.\n- Distribution Center 3: 292 units needed.\n- Distribution Center 4: 398 units needed.\n\nTransferring one unit along a specified route incurs a listed cost. The complete cost matrix, detailing routes and their respective costs, is provided below, with origins listed in rows.\n\n- From Center 1: to Center 2 costs 22, to Center 3 costs 17, and to Center 4 costs 14.\n- From Center 2: to Center 1 costs 27, to Center 3 costs 2, and to Center 4 costs 26.\n- From Center 3: to Center 1 costs 26, to Center 2 costs 31, and to Center 4 costs 13.\n- From Center 4: to Center 1 costs 18, to Center 2 costs 2, and to Center 3 costs 43.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the minimum total transfer cost to ensure each facility has the required quantity of supplies for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728010034-002",
+        "seed": 993728010034,
+        "difficulty": "D0",
+        "surface_mode": "P1_separate_inventory_and_need_rows",
+        "compiler_focus": "F0_minimum_inventory_slack",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 435,
+            "minimum_inventory": 59
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 388,
+            "minimum_inventory": 418
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 170,
+            "minimum_inventory": 292
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 454,
+            "minimum_inventory": 398
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 22
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 17
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 14
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 27
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 2
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 26
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 26
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 31
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 13
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 18
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 2
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 43
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 2,
+          "parameter_sha256": "77c76ce6d4c4e7f08548a3c64b4bc90b0a561b85773cfd3233f4633f6dc27aec",
+          "total_slack": 280,
+          "location_count": 4,
+          "multi_hop_required": true,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728010034-002",
+        "parameter_sha256": "77c76ce6d4c4e7f08548a3c64b4bc90b0a561b85773cfd3233f4633f6dc27aec",
+        "status": "OPTIMAL",
+        "objective_value": 1796,
+        "direct_only_objective": 2134,
+        "multi_hop_required": true,
+        "transshipment_nodes": [
+          1
+        ],
+        "transfers": [
+          {
+            "source": 0,
+            "destination": 2,
+            "amount": 96
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "amount": 26
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "amount": 56
+          }
+        ],
+        "final_inventory": {
+          "0": 339,
+          "1": 418,
+          "2": 292,
+          "3": 398
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_inventory_D0_011__business",
+    "domain": "inventory",
+    "level": "D0",
+    "split": "dev",
+    "package": {
+      "question": "A vaccination campaign involves storing doses in multiple cities with varying needs for the upcoming period. The cold-chain planner can redistribute doses prior to the campaign’s start.\n\nEach location’s current availability and required dose quantity for the upcoming period are provided below.\n\n- City 1 currently has 455 vaccine doses available but needs 147 units for local use.\n- City 2 currently has 315 vaccine doses available but needs 479 units for local use.\n- City 3 currently has 470 vaccine doses available but needs 201 units for local use.\n- City 4 currently has 452 vaccine doses available but needs 498 units for local use.\n\nTransferring one unit along a directed route incurs a specific cost. The full asymmetric cost table is listed, with each row indicating the origin location.\n\n- From City 1: to City 2 costs 28, to City 3 costs 19, and to City 4 costs 16.\n- From City 2: to City 1 costs 24, to City 3 costs 13, and to City 4 costs 10.\n- From City 3: to City 1 costs 23, to City 2 costs 21, and to City 4 costs 9.\n- From City 4: to City 1 costs 35, to City 2 costs 33, and to City 3 costs 24.\n\nA central planner may redistribute units among the listed locations before the next period begins.\n\nCalculate the minimum total transfer cost to meet each location’s requirement for the upcoming period.",
+      "instance": {
+        "schema_version": "inventory_transshipment_instance_v1",
+        "environment_id": "inventory_transshipment_relation_distillation",
+        "environment_version": "1.0.0",
+        "instance_id": "INVENTORY-993728011000-000",
+        "seed": 993728011000,
+        "difficulty": "D0",
+        "surface_mode": "P0_combined_inventory_rows",
+        "compiler_focus": "F1_node_balance_direction",
+        "locations": [
+          {
+            "location_id": 0,
+            "current_inventory": 455,
+            "minimum_inventory": 147
+          },
+          {
+            "location_id": 1,
+            "current_inventory": 315,
+            "minimum_inventory": 479
+          },
+          {
+            "location_id": 2,
+            "current_inventory": 470,
+            "minimum_inventory": 201
+          },
+          {
+            "location_id": 3,
+            "current_inventory": 452,
+            "minimum_inventory": 498
+          }
+        ],
+        "directed_costs": [
+          {
+            "source": 0,
+            "destination": 1,
+            "unit_cost": 28
+          },
+          {
+            "source": 0,
+            "destination": 2,
+            "unit_cost": 19
+          },
+          {
+            "source": 0,
+            "destination": 3,
+            "unit_cost": 16
+          },
+          {
+            "source": 1,
+            "destination": 0,
+            "unit_cost": 24
+          },
+          {
+            "source": 1,
+            "destination": 2,
+            "unit_cost": 13
+          },
+          {
+            "source": 1,
+            "destination": 3,
+            "unit_cost": 10
+          },
+          {
+            "source": 2,
+            "destination": 0,
+            "unit_cost": 23
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "unit_cost": 21
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "unit_cost": 9
+          },
+          {
+            "source": 3,
+            "destination": 0,
+            "unit_cost": 35
+          },
+          {
+            "source": 3,
+            "destination": 1,
+            "unit_cost": 33
+          },
+          {
+            "source": 3,
+            "destination": 2,
+            "unit_cost": 24
+          }
+        ],
+        "route_capacity_policy": "unbounded",
+        "minimum_inventory_policy": "lower_bound_surplus_may_remain",
+        "metadata": {
+          "candidate_index": 0,
+          "parameter_sha256": "aba986a2ab65dc798f36e56d94a8ad17d32d27a4ced01443a3088e007afddb1f",
+          "total_slack": 367,
+          "location_count": 4,
+          "multi_hop_required": false,
+          "routing_class_source": "difficulty_probability"
+        }
+      },
+      "oracle": {
+        "schema_version": "inventory_transshipment_oracle_v1",
+        "instance_id": "INVENTORY-993728011000-000",
+        "parameter_sha256": "aba986a2ab65dc798f36e56d94a8ad17d32d27a4ced01443a3088e007afddb1f",
+        "status": "OPTIMAL",
+        "objective_value": 3858,
+        "direct_only_objective": 3858,
+        "multi_hop_required": false,
+        "transshipment_nodes": [],
+        "transfers": [
+          {
+            "source": 2,
+            "destination": 1,
+            "amount": 164
+          },
+          {
+            "source": 2,
+            "destination": 3,
+            "amount": 46
+          }
+        ],
+        "final_inventory": {
+          "0": 455,
+          "1": 479,
+          "2": 260,
+          "3": 498
+        },
+        "model_stats": {
+          "flow_variables": 12,
+          "balance_constraints": 4
+        }
+      }
+    }
+  }
+]

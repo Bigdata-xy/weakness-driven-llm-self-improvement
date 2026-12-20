@@ -1,0 +1,37 @@
+{
+  "schema_version": "job_shop_controlled_rewrite_policy_v1_6_1",
+  "selection_owner": "deterministic_surface_mix_controller",
+  "unit": "question_surface",
+  "levels": {
+    "EB": {
+      "sirl_participation_rate": 1.0,
+      "quota_per_ten": 10,
+      "rewrite_shells": [
+        "context",
+        "operation_intro",
+        "precedence",
+        "machine_capacity",
+        "objective"
+      ]
+    }
+  },
+  "fixed_EB_participation_rate": 1.0,
+  "style_profiles": [
+    "natural_operations",
+    "resource_first",
+    "sequence_first",
+    "formal_specification",
+    "analyst_brief",
+    "workflow_description",
+    "scheduling_like"
+  ],
+  "hard_invariants": [
+    "The model rewrites prose shells only.",
+    "All operation rows, numbers, identifiers, machine groups, formulas and oracle values are withheld or backfilled by script.",
+    "Every requested shell key must appear exactly once in the returned JSON object.",
+    "A rewritten shell bundle must differ from its script source and pass semantic cue checks.",
+    "Failed or duplicate rewrites may be rendered for diagnostics but are never eligible for trajectory generation or SFT training.",
+    "Every formal new training question must contain a validated model-authored rewrite of every permitted prose shell.",
+    "Private G guidance is never part of a rewritten final user question."
+  ]
+}

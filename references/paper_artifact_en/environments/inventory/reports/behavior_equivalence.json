@@ -1,0 +1,25 @@
+{
+  "protocol": "inventory_structural_v1",
+  "test_data_kind": "software_behavior_comparison",
+  "passed": true,
+  "primitive_cases": 112,
+  "accepted_surface_cases": 112,
+  "accepted_rewrite_cases": 112,
+  "dev_message_pairs": 48,
+  "validator_response_cases": 5,
+  "compared_fields": [
+    "mathematical_instances",
+    "reference_solutions",
+    "GA1_guidance",
+    "rendered_question_text",
+    "initial_rewrite_requests",
+    "accepted_rewritten_questions",
+    "paired_DEV_requests",
+    "structural_acceptance_and_errors"
+  ],
+  "comparison_excludes": [
+    "nonfunctional_diagnostic_labels",
+    "real_model_sampling_reproducibility"
+  ],
+  "new_model_inference": false
+}

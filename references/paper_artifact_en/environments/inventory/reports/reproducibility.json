@@ -1,0 +1,81 @@
+{
+  "protocol": "inventory_structural_v1",
+  "at": "2026-09-25T03:32:55.004951+00:00",
+  "tests_run": 35,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "cli_checks": [
+    {
+      "command": "solve",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "verify",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "demo-probe",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "demo",
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "python_version": "3.12.12",
+  "gurobi_version": [
+    13,
+    0,
+    2
+  ],
+  "synthetic_probe_observations": 96,
+  "dev_instances": 48,
+  "test_data_kind": "synthetic_labels_and_handwritten_programs",
+  "new_model_inference": false,
+  "real_solver_execution": true,
+  "files_sha256": {
+    "README.md": "f8a35785dc0f57704a0e7cdd0d1ec9bf902663c1f6a234e0a2470e9174209bbb",
+    "__init__.py": "686b3c2f1e41598fefb81acce235eea972f7c2b6bc633991f8e0cde77c411fba",
+    "client.py": "6e84dab004f16f3ba9cabcbc5b851f3f90908afa227bbb2245939ebc08d1a32a",
+    "config.json": "65e9ed9ba0f511a0569a795cf62930798ddd3855347c136d5760f254c6f0a70d",
+    "configs/surface_limits.json": "d85729d5ea1f31f76f6a35ab0c7a46fbee25ef592a3f77c50cf50c5eb8347754",
+    "environment.py": "572cac72ed0545e14e3954398a9c94459a4a6b43bc9753ca9608adc2b45cdd34",
+    "examples.py": "f26b36f7354c7468ee77df55031f951c4488dac81557875035bdd18d28cbb214",
+    "feedback.py": "e1a944af971004046236da6978efe7d8be9ddd1e35e8432d50eadabcdc6c666e",
+    "fixtures/README.md": "4742930324208863f6faba3362072cb5d3a4bc68255867e50e4a16ff430ee171",
+    "fixtures/dev/D0.json": "b8a523ed3a490b809f3eb9820e69d68853677962378ef531bba08a55aa231e48",
+    "fixtures/dev/D1.json": "2eac3c48788e655be76d0cd1b0a41bd1a3036741127a16a73086f6647250403a",
+    "fixtures/dev/D2.json": "bf8f83ff230d6ae1310c2995e4f3d5f4118a9c42028badd913e53715e14457d2",
+    "fixtures/dev/D3.json": "15653f77d5fe3ebf09712f7f7623f11959f63798dd9866cb6f15f26c2fcde5d1",
+    "implementation/__init__.py": "b657bd06003d78a158f1e1f0ffbc02dc30d2d240b01f714abe856f16b2e5142a",
+    "implementation/canonical.py": "7a5b145c60e92e621e1d670602604fbe4caf83369ce8c61f894a7a584aa8f611",
+    "implementation/common.py": "c52ba6fd4f3de7e8491414a2a98ee8ad4dec6a2d610417b43e4a6ea116574f5c",
+    "implementation/core.py": "d2c6885e3152ee0ba1952f1adbd1f8449d6f344ba8957a8179eca39c3fef0b97",
+    "implementation/generator.py": "9f9cb28b10bd82db6412023cec64b0ac253b38347d0518a8e49a70b7579946c3",
+    "implementation/guidance.py": "4df26bb360f209ee61612ce36402f255ea2126c42c5fd189aa915c918c93ffdd",
+    "implementation/protected.py": "4d731ee2346150c43e6a2e111bd824321c4660758861ca8a42dc6ddd00f8e875",
+    "implementation/reference.py": "2d711515166a08d2f5476095c3a8651de8b40dc0e233b1289d91590e67eb9143",
+    "implementation/renderer.py": "c679c09e02e3b0adc655057cd13037fe180c6d5d7e9bc7df8e66de7ade2da70d",
+    "implementation/solver.py": "1f568b0e2a3e7bd0857c7e8b91d66e862f8e3f7bbf8163e1580faf16b1283298",
+    "implementation/validate.py": "ac4f541c6978b81933756f36155faf09c289d78dbabee9728147d57c7eaccb30",
+    "raw_execution.py": "32e39277399b643bf70cd5536990cc4f1751161e0cf0e86c0ef73acf06a151d5",
+    "registry.py": "66e6880c08fd15bc8cf90baf21cba8994411880bfa0baec626c77cf59e6ddeea",
+    "requirements.txt": "9401248abbf76e319d0ada68ec58a5e35ee96a306b77b56b13384d4e8899ace5",
+    "run.py": "d8a229a63add16325882c94bcaef3f81115e4adfd95c57494165b3dae21d4e3f",
+    "run_checks.py": "6741cbce89d93ff147d68ceefb401ed91cec53e4331b605812a9e1bbe85ee517",
+    "surfaces.py": "38dd18d8efe160813fb99cc0b6d52a6f3e3e16a8edc5f6ac9338fd88ea008d23",
+    "test_environment.py": "bed9c0f9fedfb8ac707242de2a3d22be34b6718461c4a30e41202028802b0752"
+  },
+  "detached_copy_test": {
+    "passed": true,
+    "pythonpath_cleared": true,
+    "source_tree_outside_working_directory": true,
+    "only_inventory_directory_copied": true
+  }
+}

@@ -1,0 +1,1503 @@
+[
+    {
+        "id": "dev_math_jobshop_D3_003__business",
+        "domain": "jobshop",
+        "level": "D3",
+        "split": "dev",
+        "package": {
+            "question": "A manufacturing team is scheduling jobs on shared machines to minimize the total completion time while respecting job precedence constraints.\n\nThe full operation list is given below. Within each job, the listed order is the required processing order.\n\nJob 0: operation 0 takes 3 time units on machine 0; operation 1 takes 9 time units on machine 0; operation 2 takes 3 time units on machine 2; operation 3 takes 6 time units on machine 3; operation 4 takes 6 time units on machine 4; operation 5 takes 5 time units on machine 5.\n\nJob 1: operation 0 takes 10 time units on machine 1; operation 1 takes 3 time units on machine 6; operation 2 takes 8 time units on machine 7; operation 3 takes 5 time units on machine 8.\n\nJob 2: operation 0 takes 8 time units on machine 9; operation 1 takes 6 time units on machine 10; operation 2 takes 10 time units on machine 11; operation 3 takes 4 time units on machine 12; operation 4 takes 10 time units on machine 13; operation 5 takes 2 time units on machine 14; operation 6 takes 5 time units on machine 15.\n\nJob 3: operation 0 takes 1 time units on machine 1; operation 1 takes 4 time units on machine 16; operation 2 takes 5 time units on machine 17; operation 3 takes 5 time units on machine 18.\n\nAll jobs are available at time zero. An operation starts only after the previous operation of its job has finished. Operations cannot be interrupted, and a machine can process only one operation at a time. There are no additional waiting periods or resource restrictions.\n\nFind the minimum time required to finish all jobs.",
+            "instance": {
+                "background_profile_id": "manufacturing_orders",
+                "big_m": 100000,
+                "compiler_focus": "F4_operation_key_consistency",
+                "conflict_mode": "P5_machine_groups",
+                "difficulty": "D3",
+                "environment_id": "job_shop_precedence_machine_disjunction_sft",
+                "environment_version": "1.8.0",
+                "explicit_conflict_pairs": [],
+                "instance_id": "JOBSHOP_D3_F4_P5_993721003017_d7223a9d3be4",
+                "jobs": [
+                    {
+                        "job_id": 0,
+                        "operations": [
+                            {
+                                "machine_id": 0,
+                                "operation_id": 0,
+                                "processing_time": 3
+                            },
+                            {
+                                "machine_id": 0,
+                                "operation_id": 1,
+                                "processing_time": 9
+                            },
+                            {
+                                "machine_id": 2,
+                                "operation_id": 2,
+                                "processing_time": 3
+                            },
+                            {
+                                "machine_id": 3,
+                                "operation_id": 3,
+                                "processing_time": 6
+                            },
+                            {
+                                "machine_id": 4,
+                                "operation_id": 4,
+                                "processing_time": 6
+                            },
+                            {
+                                "machine_id": 5,
+                                "operation_id": 5,
+                                "processing_time": 5
+                            }
+                        ]
+                    },
+                    {
+                        "job_id": 1,
+                        "operations": [
+                            {
+                                "machine_id": 1,
+                                "operation_id": 0,
+                                "processing_time": 10
+                            },
+                            {
+                                "machine_id": 6,
+                                "operation_id": 1,
+                                "processing_time": 3
+                            },
+                            {
+                                "machine_id": 7,
+                                "operation_id": 2,
+                                "processing_time": 8
+                            },
+                            {
+                                "machine_id": 8,
+                                "operation_id": 3,
+                                "processing_time": 5
+                            }
+                        ]
+                    },
+                    {
+                        "job_id": 2,
+                        "operations": [
+                            {
+                                "machine_id": 9,
+                                "operation_id": 0,
+                                "processing_time": 8
+                            },
+                            {
+                                "machine_id": 10,
+                                "operation_id": 1,
+                                "processing_time": 6
+                            },
+                            {
+                                "machine_id": 11,
+                                "operation_id": 2,
+                                "processing_time": 10
+                            },
+                            {
+                                "machine_id": 12,
+                                "operation_id": 3,
+                                "processing_time": 4
+                            },
+                            {
+                                "machine_id": 13,
+                                "operation_id": 4,
+                                "processing_time": 10
+                            },
+                            {
+                                "machine_id": 14,
+                                "operation_id": 5,
+                                "processing_time": 2
+                            },
+                            {
+                                "machine_id": 15,
+                                "operation_id": 6,
+                                "processing_time": 5
+                            }
+                        ]
+                    },
+                    {
+                        "job_id": 3,
+                        "operations": [
+                            {
+                                "machine_id": 1,
+                                "operation_id": 0,
+                                "processing_time": 1
+                            },
+                            {
+                                "machine_id": 16,
+                                "operation_id": 1,
+                                "processing_time": 4
+                            },
+                            {
+                                "machine_id": 17,
+                                "operation_id": 2,
+                                "processing_time": 5
+                            },
+                            {
+                                "machine_id": 18,
+                                "operation_id": 3,
+                                "processing_time": 5
+                            }
+                        ]
+                    }
+                ],
+                "machine_count": 19,
+                "metadata": {
+                    "compiler_focus_rank": 4,
+                    "compiler_focus_role": "KeyError, unpacking errors, or collapsing operation identity to route position alone",
+                    "complexity_components": {
+                        "complexity_score": 39.2,
+                        "conflict_pairs": 2,
+                        "longest_job_chain": 7,
+                        "operations": 21,
+                        "resource_load_proxy": 2
+                    },
+                    "complexity_score": 39.2,
+                    "conflict_mode_rank": 5,
+                    "difficulty_rank": 3,
+                    "difficulty_role": "scheduling_deep_chain_mode",
+                    "generation_retry": 0,
+                    "generator": "independent_job_shop_sft_generator_v1_8",
+                    "parameter_sha256": "d7223a9d3be482947d7545deeb5ba63f6ecd7628ac13e43f7d74e7fa6630dd38",
+                    "seed": 993721003017,
+                    "shape_mode": "standard",
+                    "training_eligible_default": true
+                },
+                "schema_version": "job_shop_instance_v2"
+            },
+            "oracle": {
+                "answer_value": 45.0,
+                "completion_times": {
+                    "J0_O0": 3.0,
+                    "J0_O1": 12.0,
+                    "J0_O2": 15.0,
+                    "J0_O3": 21.0,
+                    "J0_O4": 27.0,
+                    "J0_O5": 32.0,
+                    "J1_O0": 11.0,
+                    "J1_O1": 14.0,
+                    "J1_O2": 22.0,
+                    "J1_O3": 27.0,
+                    "J2_O0": 8.0,
+                    "J2_O1": 14.0,
+                    "J2_O2": 24.0,
+                    "J2_O3": 28.0,
+                    "J2_O4": 38.0,
+                    "J2_O5": 40.0,
+                    "J2_O6": 45.0,
+                    "J3_O0": 1.0,
+                    "J3_O1": 5.0,
+                    "J3_O2": 10.0,
+                    "J3_O3": 15.0
+                },
+                "environment_id": "job_shop_precedence_machine_disjunction_sft",
+                "environment_version": "1.8.0",
+                "horizon": 118,
+                "instance_id": "JOBSHOP_D3_F4_P5_993721003017_d7223a9d3be4",
+                "model_stats": {
+                    "binary_variables": 2,
+                    "constraints": 42,
+                    "variables": 24
+                },
+                "objective_value": 45.0,
+                "order_values": {
+                    "J0_O0|J0_O1": 1,
+                    "J1_O0|J3_O0": 0
+                },
+                "parameter_sha256": "d7223a9d3be482947d7545deeb5ba63f6ecd7628ac13e43f7d74e7fa6630dd38",
+                "schema_version": "job_shop_oracle_v1",
+                "start_times": {
+                    "J0_O0": 0.0,
+                    "J0_O1": 3.0,
+                    "J0_O2": 12.0,
+                    "J0_O3": 15.0,
+                    "J0_O4": 21.0,
+                    "J0_O5": 27.0,
+                    "J1_O0": 1.0,
+                    "J1_O1": 11.0,
+                    "J1_O2": 14.0,
+                    "J1_O3": 22.0,
+                    "J2_O0": -0.0,
+                    "J2_O1": 8.0,
+                    "J2_O2": 14.0,
+                    "J2_O3": 24.0,
+                    "J2_O4": 28.0,
+                    "J2_O5": 38.0,
+                    "J2_O6": 40.0,
+                    "J3_O0": 0.0,
+                    "J3_O1": 1.0,
+                    "J3_O2": 5.0,
+                    "J3_O3": 10.0
+                },
+                "status": "OPTIMAL"
+            },
+            "question_record": {
+                "question": "A manufacturing team is scheduling jobs on shared machines to minimize the total completion time while respecting job precedence constraints.\n\nThe full operation list is given below. Within each job, the listed order is the required processing order.\n\nJob 0: operation 0 takes 3 time units on machine 0; operation 1 takes 9 time units on machine 0; operation 2 takes 3 time units on machine 2; operation 3 takes 6 time units on machine 3; operation 4 takes 6 time units on machine 4; operation 5 takes 5 time units on machine 5.\n\nJob 1: operation 0 takes 10 time units on machine 1; operation 1 takes 3 time units on machine 6; operation 2 takes 8 time units on machine 7; operation 3 takes 5 time units on machine 8.\n\nJob 2: operation 0 takes 8 time units on machine 9; operation 1 takes 6 time units on machine 10; operation 2 takes 10 time units on machine 11; operation 3 takes 4 time units on machine 12; operation 4 takes 10 time units on machine 13; operation 5 takes 2 time units on machine 14; operation 6 takes 5 time units on machine 15.\n\nJob 3: operation 0 takes 1 time units on machine 1; operation 1 takes 4 time units on machine 16; operation 2 takes 5 time units on machine 17; operation 3 takes 5 time units on machine 18.\n\nAll jobs are available at time zero. An operation starts only after the previous operation of its job has finished. Operations cannot be interrupted, and a machine can process only one operation at a time. There are no additional waiting periods or resource restrictions.\n\nFind the minimum time required to finish all jobs.",
+                "operation_identity": {
+                    "aliases": {
+                        "J0_O0": {
+                            "canonical_key": "J0_O0",
+                            "global_id": null,
+                            "job_id": 0,
+                            "job_label": "Job 0",
+                            "machine_id": 0,
+                            "natural_label": "Operation 0 of Job 0",
+                            "numeric_pair": [
+                                0,
+                                0
+                            ],
+                            "operation_id": 0,
+                            "processing_time": 3,
+                            "surface_key": "J0_O0"
+                        },
+                        "J0_O1": {
+                            "canonical_key": "J0_O1",
+                            "global_id": null,
+                            "job_id": 0,
+                            "job_label": "Job 0",
+                            "machine_id": 0,
+                            "natural_label": "Operation 1 of Job 0",
+                            "numeric_pair": [
+                                0,
+                                1
+                            ],
+                            "operation_id": 1,
+                            "processing_time": 9,
+                            "surface_key": "J0_O1"
+                        },
+                        "J0_O2": {
+                            "canonical_key": "J0_O2",
+                            "global_id": null,
+                            "job_id": 0,
+                            "job_label": "Job 0",
+                            "machine_id": 2,
+                            "natural_label": "Operation 2 of Job 0",
+                            "numeric_pair": [
+                                0,
+                                2
+                            ],
+                            "operation_id": 2,
+                            "processing_time": 3,
+                            "surface_key": "J0_O2"
+                        },
+                        "J0_O3": {
+                            "canonical_key": "J0_O3",
+                            "global_id": null,
+                            "job_id": 0,
+                            "job_label": "Job 0",
+                            "machine_id": 3,
+                            "natural_label": "Operation 3 of Job 0",
+                            "numeric_pair": [
+                                0,
+                                3
+                            ],
+                            "operation_id": 3,
+                            "processing_time": 6,
+                            "surface_key": "J0_O3"
+                        },
+                        "J0_O4": {
+                            "canonical_key": "J0_O4",
+                            "global_id": null,
+                            "job_id": 0,
+                            "job_label": "Job 0",
+                            "machine_id": 4,
+                            "natural_label": "Operation 4 of Job 0",
+                            "numeric_pair": [
+                                0,
+                                4
+                            ],
+                            "operation_id": 4,
+                            "processing_time": 6,
+                            "surface_key": "J0_O4"
+                        },
+                        "J0_O5": {
+                            "canonical_key": "J0_O5",
+                            "global_id": null,
+                            "job_id": 0,
+                            "job_label": "Job 0",
+                            "machine_id": 5,
+                            "natural_label": "Operation 5 of Job 0",
+                            "numeric_pair": [
+                                0,
+                                5
+                            ],
+                            "operation_id": 5,
+                            "processing_time": 5,
+                            "surface_key": "J0_O5"
+                        },
+                        "J1_O0": {
+                            "canonical_key": "J1_O0",
+                            "global_id": null,
+                            "job_id": 1,
+                            "job_label": "Job 1",
+                            "machine_id": 1,
+                            "natural_label": "Operation 0 of Job 1",
+                            "numeric_pair": [
+                                1,
+                                0
+                            ],
+                            "operation_id": 0,
+                            "processing_time": 10,
+                            "surface_key": "J1_O0"
+                        },
+                        "J1_O1": {
+                            "canonical_key": "J1_O1",
+                            "global_id": null,
+                            "job_id": 1,
+                            "job_label": "Job 1",
+                            "machine_id": 6,
+                            "natural_label": "Operation 1 of Job 1",
+                            "numeric_pair": [
+                                1,
+                                1
+                            ],
+                            "operation_id": 1,
+                            "processing_time": 3,
+                            "surface_key": "J1_O1"
+                        },
+                        "J1_O2": {
+                            "canonical_key": "J1_O2",
+                            "global_id": null,
+                            "job_id": 1,
+                            "job_label": "Job 1",
+                            "machine_id": 7,
+                            "natural_label": "Operation 2 of Job 1",
+                            "numeric_pair": [
+                                1,
+                                2
+                            ],
+                            "operation_id": 2,
+                            "processing_time": 8,
+                            "surface_key": "J1_O2"
+                        },
+                        "J1_O3": {
+                            "canonical_key": "J1_O3",
+                            "global_id": null,
+                            "job_id": 1,
+                            "job_label": "Job 1",
+                            "machine_id": 8,
+                            "natural_label": "Operation 3 of Job 1",
+                            "numeric_pair": [
+                                1,
+                                3
+                            ],
+                            "operation_id": 3,
+                            "processing_time": 5,
+                            "surface_key": "J1_O3"
+                        },
+                        "J2_O0": {
+                            "canonical_key": "J2_O0",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 9,
+                            "natural_label": "Operation 0 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                0
+                            ],
+                            "operation_id": 0,
+                            "processing_time": 8,
+                            "surface_key": "J2_O0"
+                        },
+                        "J2_O1": {
+                            "canonical_key": "J2_O1",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 10,
+                            "natural_label": "Operation 1 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                1
+                            ],
+                            "operation_id": 1,
+                            "processing_time": 6,
+                            "surface_key": "J2_O1"
+                        },
+                        "J2_O2": {
+                            "canonical_key": "J2_O2",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 11,
+                            "natural_label": "Operation 2 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                2
+                            ],
+                            "operation_id": 2,
+                            "processing_time": 10,
+                            "surface_key": "J2_O2"
+                        },
+                        "J2_O3": {
+                            "canonical_key": "J2_O3",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 12,
+                            "natural_label": "Operation 3 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                3
+                            ],
+                            "operation_id": 3,
+                            "processing_time": 4,
+                            "surface_key": "J2_O3"
+                        },
+                        "J2_O4": {
+                            "canonical_key": "J2_O4",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 13,
+                            "natural_label": "Operation 4 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                4
+                            ],
+                            "operation_id": 4,
+                            "processing_time": 10,
+                            "surface_key": "J2_O4"
+                        },
+                        "J2_O5": {
+                            "canonical_key": "J2_O5",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 14,
+                            "natural_label": "Operation 5 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                5
+                            ],
+                            "operation_id": 5,
+                            "processing_time": 2,
+                            "surface_key": "J2_O5"
+                        },
+                        "J2_O6": {
+                            "canonical_key": "J2_O6",
+                            "global_id": null,
+                            "job_id": 2,
+                            "job_label": "Job 2",
+                            "machine_id": 15,
+                            "natural_label": "Operation 6 of Job 2",
+                            "numeric_pair": [
+                                2,
+                                6
+                            ],
+                            "operation_id": 6,
+                            "processing_time": 5,
+                            "surface_key": "J2_O6"
+                        },
+                        "J3_O0": {
+                            "canonical_key": "J3_O0",
+                            "global_id": null,
+                            "job_id": 3,
+                            "job_label": "Job 3",
+                            "machine_id": 1,
+                            "natural_label": "Operation 0 of Job 3",
+                            "numeric_pair": [
+                                3,
+                                0
+                            ],
+                            "operation_id": 0,
+                            "processing_time": 1,
+                            "surface_key": "J3_O0"
+                        },
+                        "J3_O1": {
+                            "canonical_key": "J3_O1",
+                            "global_id": null,
+                            "job_id": 3,
+                            "job_label": "Job 3",
+                            "machine_id": 16,
+                            "natural_label": "Operation 1 of Job 3",
+                            "numeric_pair": [
+                                3,
+                                1
+                            ],
+                            "operation_id": 1,
+                            "processing_time": 4,
+                            "surface_key": "J3_O1"
+                        },
+                        "J3_O2": {
+                            "canonical_key": "J3_O2",
+                            "global_id": null,
+                            "job_id": 3,
+                            "job_label": "Job 3",
+                            "machine_id": 17,
+                            "natural_label": "Operation 2 of Job 3",
+                            "numeric_pair": [
+                                3,
+                                2
+                            ],
+                            "operation_id": 2,
+                            "processing_time": 5,
+                            "surface_key": "J3_O2"
+                        },
+                        "J3_O3": {
+                            "canonical_key": "J3_O3",
+                            "global_id": null,
+                            "job_id": 3,
+                            "job_label": "Job 3",
+                            "machine_id": 18,
+                            "natural_label": "Operation 3 of Job 3",
+                            "numeric_pair": [
+                                3,
+                                3
+                            ],
+                            "operation_id": 3,
+                            "processing_time": 5,
+                            "surface_key": "J3_O3"
+                        }
+                    },
+                    "index_contract": "Job and operation labels are zero-based canonical identifiers.",
+                    "key_style": "canonical",
+                    "profile_id": "I0_canonical_zero_based",
+                    "profile_name": "canonical_zero_based",
+                    "row_order": "route",
+                    "row_order_canonical_keys": [
+                        "J0_O0",
+                        "J0_O1",
+                        "J0_O2",
+                        "J0_O3",
+                        "J0_O4",
+                        "J0_O5",
+                        "J1_O0",
+                        "J1_O1",
+                        "J1_O2",
+                        "J1_O3",
+                        "J2_O0",
+                        "J2_O1",
+                        "J2_O2",
+                        "J2_O3",
+                        "J2_O4",
+                        "J2_O5",
+                        "J2_O6",
+                        "J3_O0",
+                        "J3_O1",
+                        "J3_O2",
+                        "J3_O3"
+                    ],
+                    "schema_version": "job_shop_surface_identity_bundle_v1_6"
+                },
+                "operation_identity_profile_id": "I0_canonical_zero_based"
+            }
+        }
+    },
+    {
+        "id": "dev_math_jobshop_D3_004__business",
+        "domain": "jobshop",
+        "level": "D3",
+        "split": "dev",
+        "package": {
+            "question": "A manufacturing plant must synchronize jobs on shared machines to minimize the overall production time.\n\nThe full operation list is given below. Within each job, the listed order is the required processing order.\n\nJob 0: operation 0 takes 9 time units on machine 0; operation 1 takes 7 time units on machine 0; operation 2 takes 5 time units on machine 2; operation 3 takes 4 time units on machine 3; operation 4 takes 4 time units on machine 4; operation 5 takes 5 time units on machine 5; operation 6 takes 8 time units on machine 6.\n\nJob 1: operation 0 takes 10 time units on machine 1; operation 1 takes 7 time units on machine 7; operation 2 takes 5 time units on machine 8; operation 3 takes 2 time units on machine 9; operation 4 takes 3 time units on machine 10; operation 5 takes 9 time units on machine 11.\n\nJob 2: operation 0 takes 1 time units on machine 1; operation 1 takes 7 time units on machine 12; operation 2 takes 10 time units on machine 13; operation 3 takes 3 time units on machine 14; operation 4 takes 4 time units on machine 15; operation 5 takes 9 time units on machine 16; operation 6 takes 10 time units on machine 17.\n\nAll jobs are available at time zero. An operation starts only after the previous operation of its job has finished. Operations cannot be interrupted, and a machine can process only one operation at a time. There are no additional waiting periods or resource restrictions.\n\nFind the minimum time required to finish all jobs.",
+            "instance": {
+                "schema_version": "job_shop_instance_v2",
+                "environment_id": "job_shop_precedence_machine_disjunction_sft",
+                "environment_version": "1.8.0",
+                "instance_id": "JOBSHOP_D3_F4_P5_993721004000_fb580fbfcd6f",
+                "difficulty": "D3",
+                "conflict_mode": "P5_machine_groups",
+                "compiler_focus": "F4_operation_key_consistency",
+                "jobs": [
+                    {
+                        "job_id": 0,
+                        "operations": [
+                            {
+                                "operation_id": 0,
+                                "machine_id": 0,
+                                "processing_time": 9
+                            },
+                            {
+                                "operation_id": 1,
+                                "machine_id": 0,
+                                "processing_time": 7
+                            },
+                            {
+                                "operation_id": 2,
+                                "machine_id": 2,
+                                "processing_time": 5
+                            },
+                            {
+                                "operation_id": 3,
+                                "machine_id": 3,
+                                "processing_time": 4
+                            },
+                            {
+                                "operation_id": 4,
+                                "machine_id": 4,
+                                "processing_time": 4
+                            },
+                            {
+                                "operation_id": 5,
+                                "machine_id": 5,
+                                "processing_time": 5
+                            },
+                            {
+                                "operation_id": 6,
+                                "machine_id": 6,
+                                "processing_time": 8
+                            }
+                        ]
+                    },
+                    {
+                        "job_id": 1,
+                        "operations": [
+                            {
+                                "operation_id": 0,
+                                "machine_id": 1,
+                                "processing_time": 10
+                            },
+                            {
+                                "operation_id": 1,
+                                "machine_id": 7,
+                                "processing_time": 7
+                            },
+                            {
+                                "operation_id": 2,
+                                "machine_id": 8,
+                                "processing_time": 5
+                            },
+                            {
+                                "operation_id": 3,
+                                "machine_id": 9,
+                                "processing_time": 2
+                            },
+                            {
+                                "operation_id": 4,
+                                "machine_id": 10,
+                                "processing_time": 3
+                            },
+                            {
+                                "operation_id": 5,
+                                "machine_id": 11,
+                                "processing_time": 9
+                            }
+                        ]
+                    },
+                    {
+                        "job_id": 2,
+                        "operations": [
+                            {
+                                "operation_id": 0,
+                                "machine_id": 1,
+                                "processing_time": 1
+                            },
+                            {
+                                "operation_id": 1,
+                                "machine_id": 12,
+                                "processing_time": 7
+                            },
+                            {
+                                "operation_id": 2,
+                                "machine_id": 13,
+                                "processing_time": 10
+                            },
+                            {
+                                "operation_id": 3,
+                                "machine_id": 14,
+                                "processing_time": 3
+                            },
+                            {
+                                "operation_id": 4,
+                                "machine_id": 15,
+                                "processing_time": 4
+                            },
+                            {
+                                "operation_id": 5,
+                                "machine_id": 16,
+                                "processing_time": 9
+                            },
+                            {
+                                "operation_id": 6,
+                                "machine_id": 17,
+                                "processing_time": 10
+                            }
+                        ]
+                    }
+                ],
+                "machine_count": 18,
+                "explicit_conflict_pairs": [],
+                "big_m": 100000,
+                "background_profile_id": "manufacturing_orders",
+                "metadata": {
+                    "seed": 993721004000,
+                    "difficulty_rank": 3,
+                    "conflict_mode_rank": 5,
+                    "compiler_focus_rank": 4,
+                    "shape_mode": "standard",
+                    "generator": "independent_job_shop_sft_generator_v1_8",
+                    "parameter_sha256": "fb580fbfcd6f1a2300eb08f3dde4dc5682c9b7386a65c1a308cb5e24d99dea91",
+                    "generation_retry": 0,
+                    "complexity_score": 38.2,
+                    "complexity_components": {
+                        "operations": 20,
+                        "conflict_pairs": 2,
+                        "longest_job_chain": 7,
+                        "resource_load_proxy": 2,
+                        "complexity_score": 38.2
+                    },
+                    "difficulty_role": "scheduling_deep_chain_mode",
+                    "compiler_focus_role": "KeyError, unpacking errors, or collapsing operation identity to route position alone",
+                    "training_eligible_default": true
+                }
+            },
+            "oracle": {
+                "schema_version": "job_shop_oracle_v1",
+                "environment_id": "job_shop_precedence_machine_disjunction_sft",
+                "environment_version": "1.8.0",
+                "instance_id": "JOBSHOP_D3_F4_P5_993721004000_fb580fbfcd6f",
+                "status": "OPTIMAL",
+                "objective_value": 44.0,
+                "answer_value": 44.0,
+                "start_times": {
+                    "J0_O0": 0.0,
+                    "J0_O1": 9.0,
+                    "J0_O2": 16.0,
+                    "J0_O3": 21.0,
+                    "J0_O4": 25.0,
+                    "J0_O5": 29.0,
+                    "J0_O6": 34.0,
+                    "J1_O0": 1.0,
+                    "J1_O1": 11.0,
+                    "J1_O2": 18.0,
+                    "J1_O3": 23.0,
+                    "J1_O4": 25.0,
+                    "J1_O5": 28.0,
+                    "J2_O0": -0.0,
+                    "J2_O1": 1.0,
+                    "J2_O2": 8.0,
+                    "J2_O3": 18.0,
+                    "J2_O4": 21.0,
+                    "J2_O5": 25.0,
+                    "J2_O6": 34.0
+                },
+                "completion_times": {
+                    "J0_O0": 9.0,
+                    "J0_O1": 16.0,
+                    "J0_O2": 21.0,
+                    "J0_O3": 25.0,
+                    "J0_O4": 29.0,
+                    "J0_O5": 34.0,
+                    "J0_O6": 42.0,
+                    "J1_O0": 11.0,
+                    "J1_O1": 18.0,
+                    "J1_O2": 23.0,
+                    "J1_O3": 25.0,
+                    "J1_O4": 28.0,
+                    "J1_O5": 37.0,
+                    "J2_O0": 1.0,
+                    "J2_O1": 8.0,
+                    "J2_O2": 18.0,
+                    "J2_O3": 21.0,
+                    "J2_O4": 25.0,
+                    "J2_O5": 34.0,
+                    "J2_O6": 44.0
+                },
+                "order_values": {
+                    "J0_O0|J0_O1": 1,
+                    "J1_O0|J2_O0": 0
+                },
+                "horizon": 122,
+                "model_stats": {
+                    "variables": 23,
+                    "constraints": 41,
+                    "binary_variables": 2
+                },
+                "parameter_sha256": "fb580fbfcd6f1a2300eb08f3dde4dc5682c9b7386a65c1a308cb5e24d99dea91"
+            },
+            "question_record": {
+                "question": "A manufacturing plant must synchronize jobs on shared machines to minimize the overall production time.\n\nThe full operation list is given below. Within each job, the listed order is the required processing order.\n\nJob 0: operation 0 takes 9 time units on machine 0; operation 1 takes 7 time units on machine 0; operation 2 takes 5 time units on machine 2; operation 3 takes 4 time units on machine 3; operation 4 takes 4 time units on machine 4; operation 5 takes 5 time units on machine 5; operation 6 takes 8 time units on machine 6.\n\nJob 1: operation 0 takes 10 time units on machine 1; operation 1 takes 7 time units on machine 7; operation 2 takes 5 time units on machine 8; operation 3 takes 2 time units on machine 9; operation 4 takes 3 time units on machine 10; operation 5 takes 9 time units on machine 11.\n\nJob 2: operation 0 takes 1 time units on machine 1; operation 1 takes 7 time units on machine 12; operation 2 takes 10 time units on machine 13; operation 3 takes 3 time units on machine 14; operation 4 takes 4 time units on machine 15; operation 5 takes 9 time units on machine 16; operation 6 takes 10 time units on machine 17.\n\nAll jobs are available at time zero. An operation starts only after the previous operation of its job has finished. Operations cannot be interrupted, and a machine can process only one operation at a time. There are no additional waiting periods or resource restrictions.\n\nFind the minimum time required to finish all jobs.",
+                "operation_identity": {
+                    "schema_version": "job_shop_surface_identity_bundle_v1_6",
+                    "profile_id": "I0_canonical_zero_based",
+                    "profile_name": "canonical_zero_based",
+                    "key_style": "canonical",
+                    "row_order": "route",
+                    "index_contract": "Job and operation labels are zero-based canonical identifiers.",
+                    "aliases": {
+                        "J0_O0": {
+                            "canonical_key": "J0_O0",
+                            "job_id": 0,
+                            "operation_id": 0,
+                            "processing_time": 9,
+                            "machine_id": 0,
+                            "surface_key": "J0_O0",
+                            "natural_label": "Operation 0 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                0
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O1": {
+                            "canonical_key": "J0_O1",
+                            "job_id": 0,
+                            "operation_id": 1,
+                            "processing_time": 7,
+                            "machine_id": 0,
+                            "surface_key": "J0_O1",
+                            "natural_label": "Operation 1 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                1
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O2": {
+                            "canonical_key": "J0_O2",
+                            "job_id": 0,
+                            "operation_id": 2,
+                            "processing_time": 5,
+                            "machine_id": 2,
+                            "surface_key": "J0_O2",
+                            "natural_label": "Operation 2 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                2
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O3": {
+                            "canonical_key": "J0_O3",
+                            "job_id": 0,
+                            "operation_id": 3,
+                            "processing_time": 4,
+                            "machine_id": 3,
+                            "surface_key": "J0_O3",
+                            "natural_label": "Operation 3 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                3
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O4": {
+                            "canonical_key": "J0_O4",
+                            "job_id": 0,
+                            "operation_id": 4,
+                            "processing_time": 4,
+                            "machine_id": 4,
+                            "surface_key": "J0_O4",
+                            "natural_label": "Operation 4 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                4
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O5": {
+                            "canonical_key": "J0_O5",
+                            "job_id": 0,
+                            "operation_id": 5,
+                            "processing_time": 5,
+                            "machine_id": 5,
+                            "surface_key": "J0_O5",
+                            "natural_label": "Operation 5 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                5
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O6": {
+                            "canonical_key": "J0_O6",
+                            "job_id": 0,
+                            "operation_id": 6,
+                            "processing_time": 8,
+                            "machine_id": 6,
+                            "surface_key": "J0_O6",
+                            "natural_label": "Operation 6 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                6
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O0": {
+                            "canonical_key": "J1_O0",
+                            "job_id": 1,
+                            "operation_id": 0,
+                            "processing_time": 10,
+                            "machine_id": 1,
+                            "surface_key": "J1_O0",
+                            "natural_label": "Operation 0 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                0
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O1": {
+                            "canonical_key": "J1_O1",
+                            "job_id": 1,
+                            "operation_id": 1,
+                            "processing_time": 7,
+                            "machine_id": 7,
+                            "surface_key": "J1_O1",
+                            "natural_label": "Operation 1 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                1
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O2": {
+                            "canonical_key": "J1_O2",
+                            "job_id": 1,
+                            "operation_id": 2,
+                            "processing_time": 5,
+                            "machine_id": 8,
+                            "surface_key": "J1_O2",
+                            "natural_label": "Operation 2 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                2
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O3": {
+                            "canonical_key": "J1_O3",
+                            "job_id": 1,
+                            "operation_id": 3,
+                            "processing_time": 2,
+                            "machine_id": 9,
+                            "surface_key": "J1_O3",
+                            "natural_label": "Operation 3 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                3
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O4": {
+                            "canonical_key": "J1_O4",
+                            "job_id": 1,
+                            "operation_id": 4,
+                            "processing_time": 3,
+                            "machine_id": 10,
+                            "surface_key": "J1_O4",
+                            "natural_label": "Operation 4 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                4
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O5": {
+                            "canonical_key": "J1_O5",
+                            "job_id": 1,
+                            "operation_id": 5,
+                            "processing_time": 9,
+                            "machine_id": 11,
+                            "surface_key": "J1_O5",
+                            "natural_label": "Operation 5 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                5
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O0": {
+                            "canonical_key": "J2_O0",
+                            "job_id": 2,
+                            "operation_id": 0,
+                            "processing_time": 1,
+                            "machine_id": 1,
+                            "surface_key": "J2_O0",
+                            "natural_label": "Operation 0 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                0
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O1": {
+                            "canonical_key": "J2_O1",
+                            "job_id": 2,
+                            "operation_id": 1,
+                            "processing_time": 7,
+                            "machine_id": 12,
+                            "surface_key": "J2_O1",
+                            "natural_label": "Operation 1 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                1
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O2": {
+                            "canonical_key": "J2_O2",
+                            "job_id": 2,
+                            "operation_id": 2,
+                            "processing_time": 10,
+                            "machine_id": 13,
+                            "surface_key": "J2_O2",
+                            "natural_label": "Operation 2 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                2
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O3": {
+                            "canonical_key": "J2_O3",
+                            "job_id": 2,
+                            "operation_id": 3,
+                            "processing_time": 3,
+                            "machine_id": 14,
+                            "surface_key": "J2_O3",
+                            "natural_label": "Operation 3 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                3
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O4": {
+                            "canonical_key": "J2_O4",
+                            "job_id": 2,
+                            "operation_id": 4,
+                            "processing_time": 4,
+                            "machine_id": 15,
+                            "surface_key": "J2_O4",
+                            "natural_label": "Operation 4 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                4
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O5": {
+                            "canonical_key": "J2_O5",
+                            "job_id": 2,
+                            "operation_id": 5,
+                            "processing_time": 9,
+                            "machine_id": 16,
+                            "surface_key": "J2_O5",
+                            "natural_label": "Operation 5 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                5
+                            ],
+                            "global_id": null
+                        },
+                        "J2_O6": {
+                            "canonical_key": "J2_O6",
+                            "job_id": 2,
+                            "operation_id": 6,
+                            "processing_time": 10,
+                            "machine_id": 17,
+                            "surface_key": "J2_O6",
+                            "natural_label": "Operation 6 of Job 2",
+                            "job_label": "Job 2",
+                            "numeric_pair": [
+                                2,
+                                6
+                            ],
+                            "global_id": null
+                        }
+                    },
+                    "row_order_canonical_keys": [
+                        "J0_O0",
+                        "J0_O1",
+                        "J0_O2",
+                        "J0_O3",
+                        "J0_O4",
+                        "J0_O5",
+                        "J0_O6",
+                        "J1_O0",
+                        "J1_O1",
+                        "J1_O2",
+                        "J1_O3",
+                        "J1_O4",
+                        "J1_O5",
+                        "J2_O0",
+                        "J2_O1",
+                        "J2_O2",
+                        "J2_O3",
+                        "J2_O4",
+                        "J2_O5",
+                        "J2_O6"
+                    ]
+                },
+                "operation_identity_profile_id": "I0_canonical_zero_based"
+            }
+        }
+    },
+    {
+        "id": "dev_math_jobshop_D3_005__business",
+        "domain": "jobshop",
+        "level": "D3",
+        "split": "dev",
+        "package": {
+            "question": "A manufacturing plant must coordinate jobs on shared machines to minimize the overall production time.\n\nThe full operation list is given below. Within each job, the listed order is the required processing order.\n\nJob 0: operation 0 takes 2 time units on machine 2; operation 1 takes 4 time units on machine 3; operation 2 takes 7 time units on machine 4; operation 3 takes 7 time units on machine 0; operation 4 takes 8 time units on machine 0; operation 5 takes 10 time units on machine 0; operation 6 takes 9 time units on machine 1.\n\nJob 1: operation 0 takes 7 time units on machine 1; operation 1 takes 5 time units on machine 5; operation 2 takes 2 time units on machine 2; operation 3 takes 4 time units on machine 2.\n\nAll jobs are available at time zero. An operation starts only after the previous operation of its job has finished. Operations cannot be interrupted, and a machine can process only one operation at a time. There are no additional waiting periods or resource restrictions.\n\nFind the minimum time required to finish all jobs.",
+            "instance": {
+                "schema_version": "job_shop_instance_v2",
+                "environment_id": "job_shop_precedence_machine_disjunction_sft",
+                "environment_version": "1.8.0",
+                "instance_id": "JOBSHOP_D3_F6_P5_993721005000_96d2776bd082",
+                "difficulty": "D3",
+                "conflict_mode": "P5_machine_groups",
+                "compiler_focus": "F6_integrated_compilation",
+                "jobs": [
+                    {
+                        "job_id": 0,
+                        "operations": [
+                            {
+                                "operation_id": 0,
+                                "machine_id": 2,
+                                "processing_time": 2
+                            },
+                            {
+                                "operation_id": 1,
+                                "machine_id": 3,
+                                "processing_time": 4
+                            },
+                            {
+                                "operation_id": 2,
+                                "machine_id": 4,
+                                "processing_time": 7
+                            },
+                            {
+                                "operation_id": 3,
+                                "machine_id": 0,
+                                "processing_time": 7
+                            },
+                            {
+                                "operation_id": 4,
+                                "machine_id": 0,
+                                "processing_time": 8
+                            },
+                            {
+                                "operation_id": 5,
+                                "machine_id": 0,
+                                "processing_time": 10
+                            },
+                            {
+                                "operation_id": 6,
+                                "machine_id": 1,
+                                "processing_time": 9
+                            }
+                        ]
+                    },
+                    {
+                        "job_id": 1,
+                        "operations": [
+                            {
+                                "operation_id": 0,
+                                "machine_id": 1,
+                                "processing_time": 7
+                            },
+                            {
+                                "operation_id": 1,
+                                "machine_id": 5,
+                                "processing_time": 5
+                            },
+                            {
+                                "operation_id": 2,
+                                "machine_id": 2,
+                                "processing_time": 2
+                            },
+                            {
+                                "operation_id": 3,
+                                "machine_id": 2,
+                                "processing_time": 4
+                            }
+                        ]
+                    }
+                ],
+                "machine_count": 6,
+                "explicit_conflict_pairs": [],
+                "big_m": 100000,
+                "background_profile_id": "manufacturing_orders",
+                "metadata": {
+                    "seed": 993721005000,
+                    "difficulty_rank": 3,
+                    "conflict_mode_rank": 5,
+                    "compiler_focus_rank": 6,
+                    "shape_mode": "standard",
+                    "generator": "independent_job_shop_sft_generator_v1_8",
+                    "parameter_sha256": "96d2776bd082937fc934f8a6db3ff20393231513095fccad967ec4e71c3ed087",
+                    "generation_retry": 1,
+                    "complexity_score": 33.7,
+                    "complexity_components": {
+                        "operations": 11,
+                        "conflict_pairs": 7,
+                        "longest_job_chain": 7,
+                        "resource_load_proxy": 3,
+                        "complexity_score": 33.7
+                    },
+                    "difficulty_role": "scheduling_deep_chain_mode",
+                    "compiler_focus_role": "end-to-end loss between natural-language facts, canonical IR, mathematical constraints and executable code",
+                    "training_eligible_default": true
+                }
+            },
+            "oracle": {
+                "schema_version": "job_shop_oracle_v1",
+                "environment_id": "job_shop_precedence_machine_disjunction_sft",
+                "environment_version": "1.8.0",
+                "instance_id": "JOBSHOP_D3_F6_P5_993721005000_96d2776bd082",
+                "status": "OPTIMAL",
+                "objective_value": 47.0,
+                "answer_value": 47.0,
+                "start_times": {
+                    "J0_O0": 0.0,
+                    "J0_O1": 2.0,
+                    "J0_O2": 6.0,
+                    "J0_O3": 13.0,
+                    "J0_O4": 20.0,
+                    "J0_O5": 28.0,
+                    "J0_O6": 38.0,
+                    "J1_O0": 0.0,
+                    "J1_O1": 7.0,
+                    "J1_O2": 12.0,
+                    "J1_O3": 22.0
+                },
+                "completion_times": {
+                    "J0_O0": 2.0,
+                    "J0_O1": 6.0,
+                    "J0_O2": 13.0,
+                    "J0_O3": 20.0,
+                    "J0_O4": 28.0,
+                    "J0_O5": 38.0,
+                    "J0_O6": 47.0,
+                    "J1_O0": 7.0,
+                    "J1_O1": 12.0,
+                    "J1_O2": 14.0,
+                    "J1_O3": 26.0
+                },
+                "order_values": {
+                    "J0_O0|J1_O2": 1,
+                    "J0_O0|J1_O3": 1,
+                    "J0_O3|J0_O4": 1,
+                    "J0_O3|J0_O5": 1,
+                    "J0_O4|J0_O5": 1,
+                    "J0_O6|J1_O0": 0,
+                    "J1_O2|J1_O3": 1
+                },
+                "horizon": 65,
+                "model_stats": {
+                    "variables": 19,
+                    "constraints": 34,
+                    "binary_variables": 7
+                },
+                "parameter_sha256": "96d2776bd082937fc934f8a6db3ff20393231513095fccad967ec4e71c3ed087"
+            },
+            "question_record": {
+                "question": "A manufacturing plant must coordinate jobs on shared machines to minimize the overall production time.\n\nThe full operation list is given below. Within each job, the listed order is the required processing order.\n\nJob 0: operation 0 takes 2 time units on machine 2; operation 1 takes 4 time units on machine 3; operation 2 takes 7 time units on machine 4; operation 3 takes 7 time units on machine 0; operation 4 takes 8 time units on machine 0; operation 5 takes 10 time units on machine 0; operation 6 takes 9 time units on machine 1.\n\nJob 1: operation 0 takes 7 time units on machine 1; operation 1 takes 5 time units on machine 5; operation 2 takes 2 time units on machine 2; operation 3 takes 4 time units on machine 2.\n\nAll jobs are available at time zero. An operation starts only after the previous operation of its job has finished. Operations cannot be interrupted, and a machine can process only one operation at a time. There are no additional waiting periods or resource restrictions.\n\nFind the minimum time required to finish all jobs.",
+                "operation_identity": {
+                    "schema_version": "job_shop_surface_identity_bundle_v1_6",
+                    "profile_id": "I0_canonical_zero_based",
+                    "profile_name": "canonical_zero_based",
+                    "key_style": "canonical",
+                    "row_order": "route",
+                    "index_contract": "Job and operation labels are zero-based canonical identifiers.",
+                    "aliases": {
+                        "J0_O0": {
+                            "canonical_key": "J0_O0",
+                            "job_id": 0,
+                            "operation_id": 0,
+                            "processing_time": 2,
+                            "machine_id": 2,
+                            "surface_key": "J0_O0",
+                            "natural_label": "Operation 0 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                0
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O1": {
+                            "canonical_key": "J0_O1",
+                            "job_id": 0,
+                            "operation_id": 1,
+                            "processing_time": 4,
+                            "machine_id": 3,
+                            "surface_key": "J0_O1",
+                            "natural_label": "Operation 1 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                1
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O2": {
+                            "canonical_key": "J0_O2",
+                            "job_id": 0,
+                            "operation_id": 2,
+                            "processing_time": 7,
+                            "machine_id": 4,
+                            "surface_key": "J0_O2",
+                            "natural_label": "Operation 2 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                2
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O3": {
+                            "canonical_key": "J0_O3",
+                            "job_id": 0,
+                            "operation_id": 3,
+                            "processing_time": 7,
+                            "machine_id": 0,
+                            "surface_key": "J0_O3",
+                            "natural_label": "Operation 3 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                3
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O4": {
+                            "canonical_key": "J0_O4",
+                            "job_id": 0,
+                            "operation_id": 4,
+                            "processing_time": 8,
+                            "machine_id": 0,
+                            "surface_key": "J0_O4",
+                            "natural_label": "Operation 4 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                4
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O5": {
+                            "canonical_key": "J0_O5",
+                            "job_id": 0,
+                            "operation_id": 5,
+                            "processing_time": 10,
+                            "machine_id": 0,
+                            "surface_key": "J0_O5",
+                            "natural_label": "Operation 5 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                5
+                            ],
+                            "global_id": null
+                        },
+                        "J0_O6": {
+                            "canonical_key": "J0_O6",
+                            "job_id": 0,
+                            "operation_id": 6,
+                            "processing_time": 9,
+                            "machine_id": 1,
+                            "surface_key": "J0_O6",
+                            "natural_label": "Operation 6 of Job 0",
+                            "job_label": "Job 0",
+                            "numeric_pair": [
+                                0,
+                                6
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O0": {
+                            "canonical_key": "J1_O0",
+                            "job_id": 1,
+                            "operation_id": 0,
+                            "processing_time": 7,
+                            "machine_id": 1,
+                            "surface_key": "J1_O0",
+                            "natural_label": "Operation 0 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                0
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O1": {
+                            "canonical_key": "J1_O1",
+                            "job_id": 1,
+                            "operation_id": 1,
+                            "processing_time": 5,
+                            "machine_id": 5,
+                            "surface_key": "J1_O1",
+                            "natural_label": "Operation 1 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                1
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O2": {
+                            "canonical_key": "J1_O2",
+                            "job_id": 1,
+                            "operation_id": 2,
+                            "processing_time": 2,
+                            "machine_id": 2,
+                            "surface_key": "J1_O2",
+                            "natural_label": "Operation 2 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                2
+                            ],
+                            "global_id": null
+                        },
+                        "J1_O3": {
+                            "canonical_key": "J1_O3",
+                            "job_id": 1,
+                            "operation_id": 3,
+                            "processing_time": 4,
+                            "machine_id": 2,
+                            "surface_key": "J1_O3",
+                            "natural_label": "Operation 3 of Job 1",
+                            "job_label": "Job 1",
+                            "numeric_pair": [
+                                1,
+                                3
+                            ],
+                            "global_id": null
+                        }
+                    },
+                    "row_order_canonical_keys": [
+                        "J0_O0",
+                        "J0_O1",
+                        "J0_O2",
+                        "J0_O3",
+                        "J0_O4",
+                        "J0_O5",
+                        "J0_O6",
+                        "J1_O0",
+                        "J1_O1",
+                        "J1_O2",
+                        "J1_O3"
+                    ]
+                },
+                "operation_identity_profile_id": "I0_canonical_zero_based"
+            }
+        }
+    }
+]

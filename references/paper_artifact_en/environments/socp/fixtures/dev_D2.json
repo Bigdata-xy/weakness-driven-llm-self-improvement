@@ -1,0 +1,2538 @@
+[
+  {
+    "id": "dev_math_socp_D2_000__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A company wants to optimize its production process using conic optimization techniques.\n\nThe optimization will involve defining various decision variables. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nThe objective is to minimize the total production cost. The objective is to minimize the following linear expression: -0.029500 x[0] + 0.653300 x[1] + 1.384600 x[2].\n\nThere are specific equality constraints that must be satisfied. The primary vector must satisfy these linear equalities: (1) 0.195100 x[0] - 0.817300 x[1] - 0.505300 x[2] = 0.208898.\n\nAffine relationships exist between certain variables. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.487200; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.114500; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.410500; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.619400.\n\nConic block 1: -0.010400 x[0] - 0.082100 x[1] - 0.010100 x[2] + y_1[0] = -0.048521; -0.030100 x[0] - 0.095700 x[1] + 0.063000 x[2] + y_1[1] = -0.064484; 0.025800 x[0] - 0.040500 x[1] - 0.099000 x[2] + y_1[2] = 0.128472; 0.019265 x[0] - 0.426639 x[1] - 0.904217 x[2] + t_1 = 0.771228.\n\nConic block 2: 0.001100 x[0] + 0.043800 x[1] + 0.137700 x[2] + y_2[0] = -0.172375; 0.092600 x[0] - 0.057700 x[1] - 0.122700 x[2] + y_2[1] = -0.153124; -0.104400 x[0] + 0.124100 x[1] - 0.016800 x[2] + y_2[2] = 0.019042; -0.147400 x[0] + 0.064700 x[1] + 0.160000 x[2] + t_2 = 1.049058.\n\nFor every cone k, enforce the standard Lorentz-cone relation ||y_k||_2 <= t_k.\n\nA norm-cone constraint will be included to handle specific conditions. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nThe solver will solve the optimization problem based on these definitions.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739000000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_standard_norm",
+        "modeling_focus": "affine_signs",
+        "n": 3,
+        "c": [
+          -0.0295,
+          0.6533,
+          1.3846
+        ],
+        "A_eq": [
+          [
+            0.1951,
+            -0.8173,
+            -0.5053
+          ]
+        ],
+        "b_eq": [
+          0.208898
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.4872,
+              -0.1145,
+              0.4105
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.6194,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0104,
+                0.0821,
+                0.0101
+              ],
+              [
+                0.0301,
+                0.0957,
+                -0.063
+              ],
+              [
+                -0.0258,
+                0.0405,
+                0.099
+              ]
+            ],
+            "d": [
+              -0.048521,
+              -0.064484,
+              0.128472
+            ],
+            "a": [
+              -0.019265,
+              0.426639,
+              0.904217
+            ],
+            "beta": 0.771228,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                -0.0011,
+                -0.0438,
+                -0.1377
+              ],
+              [
+                -0.0926,
+                0.0577,
+                0.1227
+              ],
+              [
+                0.1044,
+                -0.1241,
+                0.0168
+              ]
+            ],
+            "d": [
+              -0.172375,
+              -0.153124,
+              0.019042
+            ],
+            "a": [
+              0.1474,
+              -0.0647,
+              -0.16
+            ],
+            "beta": 1.049058,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.4872,
+            0.1145,
+            -0.4105
+          ],
+          "bounding_radius": 2.6194,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -1.0845024636729184,
+            "x": [
+              0.09431456953523379,
+              0.35286750562788144,
+              -0.9477455765551955
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.39288543046476443,
+                  0.23836750562787945,
+                  -0.5372455765551988
+                ],
+                "t": 2.6194
+              },
+              {
+                "y": [
+                  -0.028141936587733358,
+                  0.03183226015428267,
+                  0.046503006004527156
+                ],
+                "t": 0.06299040755488207
+              },
+              {
+                "y": [
+                  -0.05742977688133908,
+                  -0.25778545630755684,
+                  -0.030824542075069822
+                ],
+                "t": 1.1917687321842017
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -2.772054297118701,
+            "x": [
+              -0.1855894459336243,
+              1.327614519067798,
+              -2.632427958313401
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.6727894459336243,
+                  1.2131145190677979,
+                  -2.221927958313401
+                ],
+                "t": 2.6194
+              },
+              {
+                "y": [
+                  0.03195849939879118,
+                  0.2228254285259304,
+                  -0.07358177214569338
+                ],
+                "t": -1.039070599705791
+              },
+              {
+                "y": [
+                  0.13216496231511274,
+                  -0.3823339700413888,
+                  -0.20931528967144927
+                ],
+                "t": 1.3569939296158415
+              }
+            ]
+          },
+          "semantic_objective_gap": 1.6875518334457826
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_001__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A conic optimization problem involves optimizing over a set of variables subject to certain constraints.\n\nThe problem will define various decision variables. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nEvery variable introduced in this problem is declared free to take any real value, including all components of x, every y vector, and each scalar threshold t_0, t_1, t_2.\n\nThe objective is to minimize a linear function of these variables. The objective is to minimize the following linear expression: -1.410700 x[0] - 0.925500 x[1] - 0.778300 x[2].\n\nCertain equalities must be satisfied by the variables. The primary vector must satisfy these linear equalities: (1) 0.181800 x[0] - 0.257600 x[1] + 0.637700 x[2] = -0.164586.\n\nAffine relationships will link some of the variables together. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.587600; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = 0.462900; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.612600; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.950200.\n\nConic block 1: 0.097100 x[0] + 0.005400 x[1] + 0.016100 x[2] + y_1[0] = 0.086993; -0.054700 x[0] + 0.039100 x[1] - 0.097100 x[2] + y_1[1] = 0.004642; 0.055100 x[0] + 0.051400 x[1] + 0.057200 x[2] + y_1[2] = -0.084257; 0.759234 x[0] + 0.498101 x[1] + 0.418878 x[2] + t_1 = 0.380723.\n\nConic block 2: -0.271200 x[0] - 0.172600 x[1] + 0.307200 x[2] + y_2[0] = -0.480951; 0.121600 x[0] + 0.305500 x[1] + 0.138800 x[2] + y_2[1] = -0.178593; 0.124200 x[0] - 0.022500 x[1] - 0.139100 x[2] + t_2 = 1.154413.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nVariables will also satisfy conditions within a squared cone. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nPlease specify the exact details for solving the conic optimization problem.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739001000,
+        "difficulty": "D2",
+        "semantic_variant": "free_t_squared",
+        "modeling_focus": "variable_domains",
+        "n": 3,
+        "c": [
+          -1.4107,
+          -0.9255,
+          -0.7783
+        ],
+        "A_eq": [
+          [
+            0.1818,
+            -0.2576,
+            0.6377
+          ]
+        ],
+        "b_eq": [
+          -0.164586
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.5876,
+              0.4629,
+              0.6126
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.9502,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                -0.0971,
+                -0.0054,
+                -0.0161
+              ],
+              [
+                0.0547,
+                -0.0391,
+                0.0971
+              ],
+              [
+                -0.0551,
+                -0.0514,
+                -0.0572
+              ]
+            ],
+            "d": [
+              0.086993,
+              0.004642,
+              -0.084257
+            ],
+            "a": [
+              -0.759234,
+              -0.498101,
+              -0.418878
+            ],
+            "beta": 0.380723,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.2712,
+                0.1726,
+                -0.3072
+              ],
+              [
+                -0.1216,
+                -0.3055,
+                -0.1388
+              ]
+            ],
+            "d": [
+              -0.480951,
+              -0.178593
+            ],
+            "a": [
+              -0.1242,
+              0.0225,
+              0.1391
+            ],
+            "beta": 1.154413,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.5876,
+            -0.4629,
+            -0.6126
+          ],
+          "bounding_radius": 2.9502,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -0.5634610370261349,
+            "x": [
+              1.328104003120944,
+              -0.6569402801495428,
+              -0.9020905189492212
+            ],
+            "cones": [
+              {
+                "y": [
+                  0.7405040031208088,
+                  -0.1940402801495014,
+                  -0.2894905189496618
+                ],
+                "t": 2.9502
+              },
+              {
+                "y": [
+                  -0.023894763835401404,
+                  0.015382664534688738,
+                  -0.07206922248916858
+                ],
+                "t": 0.07746976817506349
+              },
+              {
+                "y": [
+                  0.04296512071380077,
+                  -0.01418502716361739
+                ],
+                "t": 0.8492005353231485
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -4.156350665821119,
+            "x": [
+              1.3140702647303586,
+              2.2542509083730833,
+              0.2778909516468122
+            ],
+            "cones": [
+              {
+                "y": [
+                  0.7264702647303586,
+                  2.717150908373083,
+                  0.8904909516468122
+                ],
+                "t": 2.9502
+              },
+              {
+                "y": [
+                  -0.05725022193196744,
+                  0.015363644368838459,
+                  -0.2884261307115876
+                ],
+                "t": -1.8562108611307706
+              },
+              {
+                "y": [
+                  0.1791404622399543,
+                  -1.0656288608159783
+                ],
+                "t": 1.0805814630522472
+              }
+            ]
+          },
+          "semantic_objective_gap": 3.592889628794984
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_002__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "This optimization problem involves selecting variables within given dimensions.\n\nNext, define the objective function to be optimized. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nSubsequently, formulate the equality constraints linking the variables. The objective is to minimize the following linear expression: -0.886200 x[0] - 0.320600 x[1] - 1.092400 x[2].\n\nThen, define the affine relationships among the variables. The primary vector must satisfy these linear equalities: (1) 0.429200 x[0] + 0.574100 x[1] - 0.757700 x[2] = 0.357005.\n\nFollowing that, incorporate any additional conic constraints. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = 0.178600; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.004800; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.568700; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.772200.\n\nConic block 1: 0.049500 x[0] + 0.045000 x[1] - 0.054900 x[2] + y_1[0] = -0.005603; -0.095500 x[0] - 0.079100 x[1] + 0.075100 x[2] + y_1[1] = -0.019333; 0.085300 x[0] - 0.031600 x[1] - 0.008800 x[2] + y_1[2] = -0.086882; 0.614252 x[0] + 0.222217 x[1] + 0.757175 x[2] + t_1 = -0.107437.\n\nConic block 2: -0.205200 x[0] + 0.143500 x[1] - 0.073800 x[2] + y_2[0] = 0.254008; 0.142900 x[0] + 0.204500 x[1] - 0.155200 x[2] + y_2[1] = 0.154622; 0.082600 x[0] - 0.010000 x[1] - 0.226000 x[2] + y_2[2] = 0.061626; -0.229000 x[0] - 0.120700 x[1] + 0.042300 x[2] + y_2[3] = 0.206064; 0.105300 x[0] - 0.055300 x[1] - 0.074200 x[2] + t_2 = 1.099547.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nFinally, ensure all variables meet the nonnegative threshold condition in the squared cone. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nUse a suitable solver to solve the defined optimization problem.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739002000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_t_nonnegative_squared",
+        "modeling_focus": "end_to_end",
+        "n": 3,
+        "c": [
+          -0.8862,
+          -0.3206,
+          -1.0924
+        ],
+        "A_eq": [
+          [
+            0.4292,
+            0.5741,
+            -0.7577
+          ]
+        ],
+        "b_eq": [
+          0.357005
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              0.1786,
+              -0.0048,
+              0.5687
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.7722,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                -0.0495,
+                -0.045,
+                0.0549
+              ],
+              [
+                0.0955,
+                0.0791,
+                -0.0751
+              ],
+              [
+                -0.0853,
+                0.0316,
+                0.0088
+              ]
+            ],
+            "d": [
+              -0.005603,
+              -0.019333,
+              -0.086882
+            ],
+            "a": [
+              -0.614252,
+              -0.222217,
+              -0.757175
+            ],
+            "beta": -0.107437,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.2052,
+                -0.1435,
+                0.0738
+              ],
+              [
+                -0.1429,
+                -0.2045,
+                0.1552
+              ],
+              [
+                -0.0826,
+                0.01,
+                0.226
+              ],
+              [
+                0.229,
+                0.1207,
+                -0.0423
+              ]
+            ],
+            "d": [
+              0.254008,
+              0.154622,
+              0.061626,
+              0.206064
+            ],
+            "a": [
+              -0.1053,
+              0.0553,
+              0.0742
+            ],
+            "beta": 1.099547,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            -0.1786,
+            0.0048,
+            -0.5687
+          ],
+          "bounding_radius": 2.7722,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": 0.19071041044781434,
+            "x": [
+              -0.643576105745539,
+              1.1256409327834678,
+              0.017160610960730998
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.46497610574569476,
+                  1.1208409327833642,
+                  0.5858606109609134
+                ],
+                "t": 2.7722
+              },
+              {
+                "y": [
+                  -0.023457707199091023,
+                  0.0069549178012758206,
+                  0.0037363086725133057
+                ],
+                "t": 0.02475077334184058
+              },
+              {
+                "y": [
+                  -0.038316837664489505,
+                  0.01905878157796302,
+                  0.12992009373956243,
+                  0.1938240385275217
+                ],
+                "t": 1.2308368248512314
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -3.1598560023855997,
+            "x": [
+              1.7536322964252613,
+              0.9016476148980462,
+              1.2053449615133833
+            ],
+            "cones": [
+              {
+                "y": [
+                  1.9322322964252614,
+                  0.8968476148980462,
+                  1.7740449615133833
+                ],
+                "t": 2.7722
+              },
+              {
+                "y": [
+                  -0.06680850295637777,
+                  0.12893780403739283,
+                  -0.19736773459297874
+                ],
+                "t": -2.2976276446175046
+              },
+              {
+                "y": [
+                  0.5734213726482817,
+                  -0.09328945437894318,
+                  0.19820040976627848,
+                  0.6654885711275629
+                ],
+                "t": 1.0541872284345748
+              }
+            ]
+          },
+          "semantic_objective_gap": 3.3505664128334143
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_003__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A company aims to optimize its resource allocation using conic optimization techniques.\n\nThe decision variables will represent the quantities of resources to be allocated. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nThe objective is to minimize the total cost of resource allocation. The objective is to minimize the following linear expression: 1.457100 x[0] + 1.676700 x[1] - 0.012600 x[2].\n\nCertain equality constraints must be satisfied, ensuring the correct balance of resources. The primary vector must satisfy these linear equalities: (1) 1.182500 x[0] - 0.094000 x[1] - 1.143800 x[2] = 1.278490.\n\nAffine relationships between decision variables will also be considered in the model. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.506800; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.355200; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.623000; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.572600.\n\nConic block 1: -0.085100 x[0] - 0.003300 x[1] - 0.086900 x[2] + y_1[0] = -0.044662; 0.000000 x[0] - 0.037600 x[1] + 0.057300 x[2] + y_1[1] = -0.124153; -0.058900 x[0] + 0.051500 x[1] - 0.083800 x[2] + y_1[2] = 0.117850; -0.655937 x[0] - 0.754794 x[1] + 0.005672 x[2] + t_1 = -0.133359.\n\nConic block 2: -0.148300 x[0] + 0.218100 x[1] - 0.294500 x[2] + y_2[0] = 0.171684; 0.290600 x[0] + 0.248600 x[1] - 0.190600 x[2] + y_2[1] = 0.108923; 0.148600 x[0] - 0.197700 x[1] + 0.305500 x[2] + y_2[2] = -0.398639; -0.132200 x[0] + 0.044000 x[1] - 0.007000 x[2] + t_2 = 0.881839.\n\nFor every cone k, enforce the standard Lorentz-cone relation ||y_k||_2 <= t_k.\n\nThe optimization will involve a norm-cone constraint to handle specific resource limitations. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nPlease define the problem dimensions and input the necessary parameters using the solver.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739003000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_standard_norm",
+        "modeling_focus": "variable_domains",
+        "n": 3,
+        "c": [
+          1.4571,
+          1.6767,
+          -0.0126
+        ],
+        "A_eq": [
+          [
+            1.1825,
+            -0.094,
+            -1.1438
+          ]
+        ],
+        "b_eq": [
+          1.27849
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.5068,
+              -0.3552,
+              0.623
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.5726,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0851,
+                0.0033,
+                0.0869
+              ],
+              [
+                -0.0,
+                0.0376,
+                -0.0573
+              ],
+              [
+                0.0589,
+                -0.0515,
+                0.0838
+              ]
+            ],
+            "d": [
+              -0.044662,
+              -0.124153,
+              0.11785
+            ],
+            "a": [
+              0.655937,
+              0.754794,
+              -0.005672
+            ],
+            "beta": -0.133359,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.1483,
+                -0.2181,
+                0.2945
+              ],
+              [
+                -0.2906,
+                -0.2486,
+                0.1906
+              ],
+              [
+                -0.1486,
+                0.1977,
+                -0.3055
+              ]
+            ],
+            "d": [
+              0.171684,
+              0.108923,
+              -0.398639
+            ],
+            "a": [
+              0.1322,
+              -0.044,
+              0.007
+            ],
+            "beta": 0.881839,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.5068,
+            0.3552,
+            -0.623
+          ],
+          "bounding_radius": 2.5726,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": 0.5889647389252753,
+            "x": [
+              0.256226397305935,
+              0.12211174450841124,
+              -0.8628963010749441
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.2505736026940648,
+                  -0.23308825549159026,
+                  -0.2398963010749447
+                ],
+                "t": 2.5726
+              },
+              {
+                "y": [
+                  -0.0974398533957132,
+                  -0.07011764035482723,
+                  0.05434226992900756
+                ],
+                "t": 0.13177293427372552
+              },
+              {
+                "y": [
+                  -0.07107315742338564,
+                  -0.16036140572677995,
+                  -0.14895793077195446
+                ],
+                "t": 0.9042989388579498
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -3.8132782545536257,
+            "x": [
+              -0.48061629791282834,
+              -1.8675867845115253,
+              -1.4611519623516664
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.9874162979128284,
+                  -2.2227867845115252,
+                  -0.8381519623516666
+                ],
+                "t": 2.5726
+              },
+              {
+                "y": [
+                  -0.21869958886962956,
+                  -0.11065025565488287,
+                  0.0632778850102083
+                ],
+                "t": -1.8499686581021804
+              },
+              {
+                "y": [
+                  0.0774200278089254,
+                  0.4343766067788054,
+                  -0.2500594009296482
+                ],
+                "t": 0.8902472801979696
+              }
+            ]
+          },
+          "semantic_objective_gap": 4.402242993478901
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_004__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A conic optimization problem is defined with variables and objective function.\n\nVariables are introduced for the problem. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nEvery variable introduced in this problem is declared free to take any real value, including all components of x, every y vector, and each scalar threshold t_0, t_1, t_2.\n\nThe objective function will be minimized or maximized. The objective is to minimize the following linear expression: 1.605700 x[0] + 1.218600 x[1] - 0.977100 x[2].\n\nSeveral equality constraints will be established. The primary vector must satisfy these linear equalities: (1) 1.014500 x[0] - 0.687800 x[1] + 0.807600 x[2] = 0.721373.\n\nAffine relationships exist among some of the variables. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.511200; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = 0.199100; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = -0.081500; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.835300.\n\nConic block 1: 0.044800 x[0] + 0.096700 x[1] - 0.043400 x[2] + y_1[0] = 0.068112; 0.067400 x[0] + 0.097900 x[1] + 0.080500 x[2] + y_1[1] = 0.066124; 0.008300 x[0] + 0.088500 x[1] + 0.063400 x[2] + y_1[2] = -0.011110; -0.716803 x[0] - 0.543997 x[1] + 0.436189 x[2] + t_1 = 0.208803.\n\nConic block 2: 0.106000 x[0] + 0.223600 x[1] + 0.069300 x[2] + y_2[0] = -0.017984; 0.309100 x[0] - 0.266600 x[1] - 0.173800 x[2] + y_2[1] = 0.293827; 0.291400 x[0] + 0.133000 x[1] - 0.022300 x[2] + y_2[2] = 0.064966; -0.120500 x[0] - 0.160700 x[1] + 0.061400 x[2] + y_2[3] = 0.135900; -0.084700 x[0] + 0.113300 x[1] - 0.057500 x[2] + t_2 = 0.817513.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nVariables will be related through a conic constraint. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nUse a solver to solve the defined problem.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739004000,
+        "difficulty": "D2",
+        "semantic_variant": "free_t_squared",
+        "modeling_focus": "end_to_end",
+        "n": 3,
+        "c": [
+          1.6057,
+          1.2186,
+          -0.9771
+        ],
+        "A_eq": [
+          [
+            1.0145,
+            -0.6878,
+            0.8076
+          ]
+        ],
+        "b_eq": [
+          0.721373
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.5112,
+              0.1991,
+              -0.0815
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.8353,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                -0.0448,
+                -0.0967,
+                0.0434
+              ],
+              [
+                -0.0674,
+                -0.0979,
+                -0.0805
+              ],
+              [
+                -0.0083,
+                -0.0885,
+                -0.0634
+              ]
+            ],
+            "d": [
+              0.068112,
+              0.066124,
+              -0.01111
+            ],
+            "a": [
+              0.716803,
+              0.543997,
+              -0.436189
+            ],
+            "beta": 0.208803,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                -0.106,
+                -0.2236,
+                -0.0693
+              ],
+              [
+                -0.3091,
+                0.2666,
+                0.1738
+              ],
+              [
+                -0.2914,
+                -0.133,
+                0.0223
+              ],
+              [
+                0.1205,
+                0.1607,
+                -0.0614
+              ]
+            ],
+            "d": [
+              -0.017984,
+              0.293827,
+              0.064966,
+              0.1359
+            ],
+            "a": [
+              0.0847,
+              -0.1133,
+              0.0575
+            ],
+            "beta": 0.817513,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.5112,
+            -0.1991,
+            0.0815
+          ],
+          "bounding_radius": 2.8353,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -0.24743297645744225,
+            "x": [
+              0.22997560464877534,
+              -0.06781554675193026,
+              0.5465814958244587
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.28122439535124283,
+                  0.13128445324806823,
+                  0.4650814958244508
+                ],
+                "t": 2.8353
+              },
+              {
+                "y": [
+                  0.08808849320182503,
+                  0.013262975859878786,
+                  -0.04167038846649665
+                ],
+                "t": 0.09834591327090844
+              },
+              {
+                "y": [
+                  -0.06507595549966468,
+                  0.29965777981329694,
+                  0.019159343880242895,
+                  0.11915399815351799
+                ],
+                "t": 0.8761038711706529
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -5.114339583229511,
+            "x": [
+              -1.2364716247192917,
+              -1.9109794082279519,
+              0.8189720484609175
+            ],
+            "cones": [
+              {
+                "y": [
+                  -1.7476716247192916,
+                  -1.7118794082279518,
+                  0.7374720484609175
+                ],
+                "t": 2.8353
+              },
+              {
+                "y": [
+                  0.3438410244152919,
+                  0.27061982167305076,
+                  0.11635156424123667
+                ],
+                "t": -2.07429723335394
+              },
+              {
+                "y": [
+                  0.48362222431477664,
+                  0.30889061121596,
+                  0.6976971691806579,
+                  -0.3704741053885218
+                ],
+                "t": 0.9763894249290506
+              }
+            ]
+          },
+          "semantic_objective_gap": 4.866906606772069
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_005__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A conic optimization problem will be defined with specific variables and constraints.\n\nNext, define the decision variables involved in the problem. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nThen, specify the objective function to be optimized. The objective is to minimize the following linear expression: 0.625200 x[0] + 1.096000 x[1] + 0.356300 x[2].\n\nAfter that, define any equality constraints linking these variables. The primary vector must satisfy these linear equalities: (1) -0.004500 x[0] + 0.882300 x[1] + 0.172800 x[2] = 0.259518.\n\nSubsequently, incorporate any affine relationships among the variables. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = 0.258400; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.194600; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = -0.501500; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.830700.\n\nConic block 1: 0.039600 x[0] + 0.077600 x[1] + 0.050800 x[2] + y_1[0] = 0.071445; -0.089000 x[0] + 0.026500 x[1] - 0.016300 x[2] + y_1[1] = 0.064280; 0.013300 x[0] + 0.096600 x[1] + 0.057800 x[2] + y_1[2] = 0.027548; -0.476844 x[0] - 0.835925 x[1] - 0.271752 x[2] + t_1 = 0.236983.\n\nConic block 2: -0.202900 x[0] + 0.099500 x[1] - 0.094500 x[2] + y_2[0] = -0.078500; -0.251100 x[0] - 0.175800 x[1] + 0.176900 x[2] + y_2[1] = 0.128489; -0.052400 x[0] + 0.186400 x[1] + 0.113100 x[2] + y_2[2] = -0.013767; -0.163900 x[0] + 0.010300 x[1] - 0.050300 x[2] + t_2 = 1.022914.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nFinally, include a nonnegative threshold within a squared cone constraint. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nEnsure all components are correctly formatted for conic optimization.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739005000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_t_nonnegative_squared",
+        "modeling_focus": "affine_signs",
+        "n": 3,
+        "c": [
+          0.6252,
+          1.096,
+          0.3563
+        ],
+        "A_eq": [
+          [
+            -0.0045,
+            0.8823,
+            0.1728
+          ]
+        ],
+        "b_eq": [
+          0.259518
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              0.2584,
+              -0.1946,
+              -0.5015
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.8307,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                -0.0396,
+                -0.0776,
+                -0.0508
+              ],
+              [
+                0.089,
+                -0.0265,
+                0.0163
+              ],
+              [
+                -0.0133,
+                -0.0966,
+                -0.0578
+              ]
+            ],
+            "d": [
+              0.071445,
+              0.06428,
+              0.027548
+            ],
+            "a": [
+              0.476844,
+              0.835925,
+              0.271752
+            ],
+            "beta": 0.236983,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.2029,
+                -0.0995,
+                0.0945
+              ],
+              [
+                0.2511,
+                0.1758,
+                -0.1769
+              ],
+              [
+                0.0524,
+                -0.1864,
+                -0.1131
+              ]
+            ],
+            "d": [
+              -0.0785,
+              0.128489,
+              -0.013767
+            ],
+            "a": [
+              0.1639,
+              -0.0103,
+              0.0503
+            ],
+            "beta": 1.022914,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            -0.2584,
+            0.1946,
+            0.5015
+          ],
+          "bounding_radius": 2.8307,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -0.22778426725242928,
+            "x": [
+              -1.1716224069160264,
+              0.02699068729659302,
+              1.3335174523558921
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.913222406915995,
+                  -0.1676093127034113,
+                  0.8320174523558892
+                ],
+                "t": 2.8307
+              },
+              {
+                "y": [
+                  0.04800408339921036,
+                  -0.018973312955181974,
+                  -0.036554031126447006
+                ],
+                "t": 0.06325010998660556
+              },
+              {
+                "y": [
+                  -0.19289036050163066,
+                  -0.39685966087162283,
+                  -0.23101190209594152
+                ],
+                "t": 0.8976830112808107
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -1.0782081292718824,
+            "x": [
+              -2.034895190717916,
+              0.4455219881606693,
+              -0.8259437413952714
+            ],
+            "cones": [
+              {
+                "y": [
+                  -1.7764951907179158,
+                  0.2509219881606693,
+                  -1.3274437413952713
+                ],
+                "t": 2.8307
+              },
+              {
+                "y": [
+                  0.159412285334005,
+                  -0.14209488764497538,
+                  0.059314230232805285
+                ],
+                "t": -0.5853734579807761
+              },
+              {
+                "y": [
+                  -0.6137613555783799,
+                  -0.15804096898574205,
+                  -0.11002656944213253
+                ],
+                "t": 0.6432618508516237
+              }
+            ]
+          },
+          "semantic_objective_gap": 0.8504238620194531
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_006__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A conic optimization problem involves optimizing an objective function over a set of variables subject to certain constraints.\n\nThe problem will define various decision variables within specified dimensions. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nThe goal is to either minimize or maximize the objective function using these variables. The objective is to minimize the following linear expression: -1.575000 x[0] - 0.907400 x[1] + 1.174000 x[2].\n\nCertain equality constraints will be established to link these variables in specific ways. The primary vector must satisfy these linear equalities: (1) 0.425100 x[0] - 0.019000 x[1] + 0.441700 x[2] = 0.241097.\n\nAffine relationships between the variables will also be defined through linear combinations. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.038200; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.414400; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = -0.526900; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.747600.\n\nConic block 1: 0.038400 x[0] + 0.098900 x[1] - 0.037000 x[2] + y_1[0] = -0.044944; 0.027500 x[0] + 0.039900 x[1] - 0.003200 x[2] + y_1[1] = -0.040901; 0.023400 x[0] + 0.022600 x[1] - 0.051700 x[2] + y_1[2] = 0.002519; 0.727867 x[0] + 0.419344 x[1] - 0.542550 x[2] + t_1 = 0.356358.\n\nConic block 2: -0.093400 x[0] + 0.205200 x[1] + 0.167900 x[2] + y_2[0] = 0.197334; -0.161300 x[0] - 0.066000 x[1] - 0.090900 x[2] + y_2[1] = 0.163993; -0.276400 x[0] + 0.310800 x[1] + 0.023500 x[2] + y_2[2] = -0.078181; 0.117100 x[0] - 0.122100 x[1] + 0.013200 x[2] + t_2 = 1.097641.\n\nFor every cone k, enforce the standard Lorentz-cone relation ||y_k||_2 <= t_k.\n\nThe solution space will be constrained by conic inequalities involving a norm cone. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nThe final problem will be solved using an appropriate conic optimization solver.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739006000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_standard_norm",
+        "modeling_focus": "affine_signs",
+        "n": 3,
+        "c": [
+          -1.575,
+          -0.9074,
+          1.174
+        ],
+        "A_eq": [
+          [
+            0.4251,
+            -0.019,
+            0.4417
+          ]
+        ],
+        "b_eq": [
+          0.241097
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.0382,
+              -0.4144,
+              -0.5269
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.7476,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                -0.0384,
+                -0.0989,
+                0.037
+              ],
+              [
+                -0.0275,
+                -0.0399,
+                0.0032
+              ],
+              [
+                -0.0234,
+                -0.0226,
+                0.0517
+              ]
+            ],
+            "d": [
+              -0.044944,
+              -0.040901,
+              0.002519
+            ],
+            "a": [
+              -0.727867,
+              -0.419344,
+              0.54255
+            ],
+            "beta": 0.356358,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.0934,
+                -0.2052,
+                -0.1679
+              ],
+              [
+                0.1613,
+                0.066,
+                0.0909
+              ],
+              [
+                0.2764,
+                -0.3108,
+                -0.0235
+              ]
+            ],
+            "d": [
+              0.197334,
+              0.163993,
+              -0.078181
+            ],
+            "a": [
+              -0.1171,
+              0.1221,
+              -0.0132
+            ],
+            "beta": 1.097641,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.0382,
+            0.4144,
+            0.5269
+          ],
+          "bounding_radius": 2.7476,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -0.7095713463066338,
+            "x": [
+              0.8065639340945334,
+              -0.9700919503354293,
+              -0.2721418959472847
+            ],
+            "cones": [
+              {
+                "y": [
+                  0.7683639340946895,
+                  -1.3844919503354662,
+                  -0.7990418959472948
+                ],
+                "t": 2.7476
+              },
+              {
+                "y": [
+                  0.009956788668972196,
+                  -0.025245693436306844,
+                  -0.008500254000715484
+                ],
+                "t": 0.028438382157743018
+              },
+              {
+                "y": [
+                  0.5174225639828502,
+                  0.2053279955057087,
+                  0.45265318410280203
+                ],
+                "t": 0.8883364092082374
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -5.732760392543198,
+            "x": [
+              1.855435104688198,
+              1.5811050107749534,
+              -1.171852994788836
+            ],
+            "cones": [
+              {
+                "y": [
+                  1.817235104688198,
+                  1.1667050107749535,
+                  -1.698752994788836
+                ],
+                "t": 2.7476
+              },
+              {
+                "y": [
+                  -0.31592255439285666,
+                  -0.15876148489217037,
+                  -0.1372159545238006
+                ],
+                "t": -2.29296772530518
+              },
+              {
+                "y": [
+                  0.24294300839190283,
+                  0.46110617587104813,
+                  -0.029207629035500095
+                ],
+                "t": 1.0888909305878465
+              }
+            ]
+          },
+          "semantic_objective_gap": 5.023189046236564
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_007__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A convex optimization problem involves minimizing a function subject to certain constraints.\n\nThe problem includes decision variables that will be defined by the controller. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nEvery variable introduced in this problem is declared free to take any real value, including all components of x, every y vector, and each scalar threshold t_0, t_1, t_2.\n\nThe objective is to minimize a given function of these variables. The objective is to minimize the following linear expression: 1.269300 x[0] + 0.865100 x[1] + 1.728000 x[2].\n\nThere are equality constraints that must be satisfied exactly. The primary vector must satisfy these linear equalities: (1) -0.121000 x[0] - 0.634500 x[1] + 0.809000 x[2] = -0.545906.\n\nSome constraints are affine combinations of the decision variables. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.529300; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.053200; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.553900; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.735000.\n\nConic block 1: -0.047800 x[0] - 0.079000 x[1] + 0.085100 x[2] + y_1[0] = -0.047140; -0.076300 x[0] - 0.088800 x[1] - 0.052500 x[2] + y_1[1] = 0.058870; 0.036800 x[0] + 0.017500 x[1] - 0.025700 x[2] + y_1[2] = -0.032356; -0.548997 x[0] - 0.374173 x[1] - 0.747394 x[2] + t_1 = 0.558226.\n\nConic block 2: 0.238700 x[0] - 0.167300 x[1] + 0.185300 x[2] + y_2[0] = -0.018194; 0.054600 x[0] - 0.058000 x[1] - 0.168600 x[2] + y_2[1] = 0.285502; 0.023600 x[0] - 0.041500 x[1] + 0.006100 x[2] + t_2 = 0.871712.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nCertain constraints involve the decision variables in a conic form. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nThe solver will handle all defined elements to solve the problem.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739007000,
+        "difficulty": "D2",
+        "semantic_variant": "free_t_squared",
+        "modeling_focus": "affine_signs",
+        "n": 3,
+        "c": [
+          1.2693,
+          0.8651,
+          1.728
+        ],
+        "A_eq": [
+          [
+            -0.121,
+            -0.6345,
+            0.809
+          ]
+        ],
+        "b_eq": [
+          -0.545906
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.5293,
+              -0.0532,
+              0.5539
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.735,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0478,
+                0.079,
+                -0.0851
+              ],
+              [
+                0.0763,
+                0.0888,
+                0.0525
+              ],
+              [
+                -0.0368,
+                -0.0175,
+                0.0257
+              ]
+            ],
+            "d": [
+              -0.04714,
+              0.05887,
+              -0.032356
+            ],
+            "a": [
+              0.548997,
+              0.374173,
+              0.747394
+            ],
+            "beta": 0.558226,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                -0.2387,
+                0.1673,
+                -0.1853
+              ],
+              [
+                -0.0546,
+                0.058,
+                0.1686
+              ]
+            ],
+            "d": [
+              -0.018194,
+              0.285502
+            ],
+            "a": [
+              -0.0236,
+              0.0415,
+              -0.0061
+            ],
+            "beta": 0.871712,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.5293,
+            0.0532,
+            -0.5539
+          ],
+          "bounding_radius": 2.735,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -1.2112924122398974,
+            "x": [
+              -0.9697453184640009,
+              0.6468630460622321,
+              -0.31249762769790396
+            ],
+            "cones": [
+              {
+                "y": [
+                  -1.499045318464034,
+                  0.5936630460622437,
+                  0.2414023723020729
+                ],
+                "t": 2.735
+              },
+              {
+                "y": [
+                  -0.01579809746634604,
+                  0.025913745237014747,
+                  -0.016020664618223865
+                ],
+                "t": 0.034318563977336056
+              },
+              {
+                "y": [
+                  0.3794102055360056,
+                  0.3232810510298767
+                ],
+                "t": 0.9233490414562909
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -6.289873623528798,
+            "x": [
+              -1.1369808680352755,
+              -1.525333388216585,
+              -2.0411677624915834
+            ],
+            "cones": [
+              {
+                "y": [
+                  -1.6662808680352756,
+                  -1.5785333882165848,
+                  -1.4872677624915835
+                ],
+                "t": 2.735
+              },
+              {
+                "y": [
+                  -0.048285646573162616,
+                  -0.2704925526355324,
+                  -0.01627978125854533
+                ],
+                "t": -2.1622681941575608
+              },
+              {
+                "y": [
+                  0.3762434437410761,
+                  -0.08502906587791681
+                ],
+                "t": 0.8476945362258428
+              }
+            ]
+          },
+          "semantic_objective_gap": 5.078581211288901
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_008__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A conic optimization problem will be defined using variables and constraints.\n\nThe problem will involve defining decision variables. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nAn objective function will be specified for optimization. The objective is to minimize the following linear expression: -0.494300 x[0] - 1.157700 x[1] - 1.029100 x[2].\n\nCertain equalities will be included in the problem formulation. The primary vector must satisfy these linear equalities: (1) 0.312700 x[0] - 0.393300 x[1] + 0.919000 x[2] = 0.735185.\n\nAffine relationships will link some of the variables. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.449600; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = 0.113800; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = -0.598300; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.472700.\n\nConic block 1: -0.088900 x[0] + 0.060900 x[1] - 0.005700 x[2] + y_1[0] = 0.012290; -0.025100 x[0] + 0.012300 x[1] + 0.098500 x[2] + y_1[1] = 0.024448; -0.077100 x[0] - 0.007300 x[1] + 0.011900 x[2] + y_1[2] = 0.048786; 0.304011 x[0] + 0.712023 x[1] + 0.632930 x[2] + t_1 = 0.884807.\n\nConic block 2: -0.306500 x[0] + 0.265600 x[1] + 0.079600 x[2] + y_2[0] = -0.253603; -0.304800 x[0] + 0.152700 x[1] + 0.143000 x[2] + y_2[1] = 0.045542; -0.142800 x[0] - 0.207500 x[1] - 0.286300 x[2] + y_2[2] = -0.327283; 0.007100 x[0] + 0.080400 x[1] + 0.104700 x[2] + t_2 = 0.893579.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nA conic constraint will be added involving the squared norm of some variables. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nUse a suitable solver to solve the defined conic optimization problem.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739008000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_t_nonnegative_squared",
+        "modeling_focus": "variable_domains",
+        "n": 3,
+        "c": [
+          -0.4943,
+          -1.1577,
+          -1.0291
+        ],
+        "A_eq": [
+          [
+            0.3127,
+            -0.3933,
+            0.919
+          ]
+        ],
+        "b_eq": [
+          0.735185
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.4496,
+              0.1138,
+              -0.5983
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.4727,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0889,
+                -0.0609,
+                0.0057
+              ],
+              [
+                0.0251,
+                -0.0123,
+                -0.0985
+              ],
+              [
+                0.0771,
+                0.0073,
+                -0.0119
+              ]
+            ],
+            "d": [
+              0.01229,
+              0.024448,
+              0.048786
+            ],
+            "a": [
+              -0.304011,
+              -0.712023,
+              -0.63293
+            ],
+            "beta": 0.884807,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.3065,
+                -0.2656,
+                -0.0796
+              ],
+              [
+                0.3048,
+                -0.1527,
+                -0.143
+              ],
+              [
+                0.1428,
+                0.2075,
+                0.2863
+              ]
+            ],
+            "d": [
+              -0.253603,
+              0.045542,
+              -0.327283
+            ],
+            "a": [
+              -0.0071,
+              -0.0804,
+              -0.1047
+            ],
+            "beta": 0.893579,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.4496,
+            -0.1138,
+            0.5983
+          ],
+          "bounding_radius": 2.4727,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -1.307350153207127,
+            "x": [
+              0.07009539227452669,
+              0.29658842889884196,
+              0.9030624591095514
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.37950460772548006,
+                  0.41038842889883265,
+                  0.304762459109556
+                ],
+                "t": 2.4727
+              },
+              {
+                "y": [
+                  0.005606701070187954,
+                  -0.0663922955516526,
+                  0.04560900701192077
+                ],
+                "t": 0.08074412454517367
+              },
+              {
+                "y": [
+                  -0.38277642072852097,
+                  -0.10751990918025099,
+                  0.002815503056374879
+                ],
+                "t": 0.7746849735626129
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -3.896346614152166,
+            "x": [
+              1.9260060176009621,
+              1.7492278516947692,
+              0.8932472604654318
+            ],
+            "cones": [
+              {
+                "y": [
+                  1.4764060176009621,
+                  1.8630278516947691,
+                  0.2949472604654317
+                ],
+                "t": 2.4727
+              },
+              {
+                "y": [
+                  0.08207546818116705,
+                  -0.03670960668990653,
+                  0.19942078487486736
+                ],
+                "t": -1.511573466630536
+              },
+              {
+                "y": [
+                  -0.19897955494848432,
+                  0.23774718296442535,
+                  0.5664521292113351
+                ],
+                "t": 0.645743449828043
+              }
+            ]
+          },
+          "semantic_objective_gap": 2.588996460945039
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_009__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "This problem involves optimizing over a convex set using conic constraints.\n\nThe decision variables will be introduced in the next step. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nThe objective function to be minimized or maximized will be defined shortly. The objective is to minimize the following linear expression: -0.961000 x[0] + 0.073500 x[1] - 1.415200 x[2].\n\nEquality constraints will be specified to relate the variables. The primary vector must satisfy these linear equalities: (1) -1.125800 x[0] - 0.247000 x[1] + 0.602300 x[2] = -0.455785.\n\nAffine relationships among the variables will be established. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.562000; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.307900; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = -0.420000; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.795900.\n\nConic block 1: -0.025700 x[0] + 0.000400 x[1] + 0.099100 x[2] + y_1[0] = 0.048102; 0.017200 x[0] + 0.070200 x[1] + 0.088700 x[2] + y_1[1] = 0.093135; 0.001400 x[0] - 0.063200 x[1] - 0.063500 x[2] + y_1[2] = 0.033758; 0.561258 x[0] - 0.042927 x[1] + 0.826527 x[2] + t_1 = 1.084760.\n\nConic block 2: -0.284700 x[0] - 0.104300 x[1] - 0.130700 x[2] + y_2[0] = -0.048409; 0.192000 x[0] - 0.077500 x[1] + 0.130600 x[2] + y_2[1] = 0.135694; 0.087800 x[0] + 0.035600 x[1] + 0.133100 x[2] + y_2[2] = 0.208707; 0.018100 x[0] - 0.142100 x[1] + 0.019400 x[2] + y_2[3] = -0.111632; -0.178900 x[0] + 0.086200 x[1] + 0.091900 x[2] + t_2 = 0.861853.\n\nFor every cone k, enforce the standard Lorentz-cone relation ||y_k||_2 <= t_k.\n\nConic constraints will be used to model certain properties of the problem. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nPlease define all necessary elements for solving the conic optimization problem.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739009000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_standard_norm",
+        "modeling_focus": "variable_domains",
+        "n": 3,
+        "c": [
+          -0.961,
+          0.0735,
+          -1.4152
+        ],
+        "A_eq": [
+          [
+            -1.1258,
+            -0.247,
+            0.6023
+          ]
+        ],
+        "b_eq": [
+          -0.455785
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.562,
+              -0.3079,
+              -0.42
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.7959,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0257,
+                -0.0004,
+                -0.0991
+              ],
+              [
+                -0.0172,
+                -0.0702,
+                -0.0887
+              ],
+              [
+                -0.0014,
+                0.0632,
+                0.0635
+              ]
+            ],
+            "d": [
+              0.048102,
+              0.093135,
+              0.033758
+            ],
+            "a": [
+              -0.561258,
+              0.042927,
+              -0.826527
+            ],
+            "beta": 1.08476,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.2847,
+                0.1043,
+                0.1307
+              ],
+              [
+                -0.192,
+                0.0775,
+                -0.1306
+              ],
+              [
+                -0.0878,
+                -0.0356,
+                -0.1331
+              ],
+              [
+                -0.0181,
+                0.1421,
+                -0.0194
+              ]
+            ],
+            "d": [
+              -0.048409,
+              0.135694,
+              0.208707,
+              -0.111632
+            ],
+            "a": [
+              0.1789,
+              -0.0862,
+              -0.0919
+            ],
+            "beta": 0.861853,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.562,
+            0.3079,
+            0.42
+          ],
+          "bounding_radius": 2.7959,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": -1.7386317228825912,
+            "x": [
+              0.8275339402002101,
+              -0.34470712896569106,
+              0.6486967441854232
+            ],
+            "cones": [
+              {
+                "y": [
+                  0.2655339402002161,
+                  -0.6526071289656801,
+                  0.2286967441854414
+                ],
+                "t": 2.7959
+              },
+              {
+                "y": [
+                  0.005221657765867779,
+                  0.0455604554718889,
+                  0.05200620518793614
+                ],
+                "t": 0.06933733898339563
+              },
+              {
+                "y": [
+                  0.23602162368890586,
+                  -0.13462711380390774,
+                  0.06197955719052048,
+                  -0.1881779641808468
+                ],
+                "t": 0.9799973456280219
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -5.486152082485263,
+            "x": [
+              1.9498726026497082,
+              -0.9364018065884943,
+              2.5038856547163926
+            ],
+            "cones": [
+              {
+                "y": [
+                  1.3878726026497081,
+                  -1.2443018065884943,
+                  2.0838856547163926
+                ],
+                "t": 2.7959
+              },
+              {
+                "y": [
+                  -0.14954678177166159,
+                  -0.0967620595164067,
+                  0.1308443232543885
+                ],
+                "t": -2.1193476161051703
+              },
+              {
+                "y": [
+                  0.7363108766186245,
+                  -0.638260146225313,
+                  -0.26242309084084586,
+                  -0.3285627725256828
+                ],
+                "t": 1.0612959526735246
+              }
+            ]
+          },
+          "semantic_objective_gap": 3.747520359602672
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_010__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "A conic optimization problem involves optimizing over a specified domain using conic constraints.\n\nThe problem will involve decision variables that are to be determined by the optimization process. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nEvery variable introduced in this problem is declared free to take any real value, including all components of x, every y vector, and each scalar threshold t_0, t_1, t_2.\n\nAn objective function will be minimized or maximized during the optimization process. The objective is to minimize the following linear expression: 0.308200 x[0] + 1.449500 x[1] + 1.282400 x[2].\n\nCertain equalities will be required to hold true for the variables within the problem. The primary vector must satisfy these linear equalities: (1) 0.330000 x[0] + 0.576400 x[1] - 0.879900 x[2] = 0.611117.\n\nAffine relationships will link some of the variables in the problem. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.566300; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.545500; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.124800; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.952500.\n\nConic block 1: -0.079500 x[0] - 0.006700 x[1] - 0.060000 x[2] + y_1[0] = -0.120188; -0.052400 x[0] - 0.065100 x[1] - 0.068000 x[2] + y_1[1] = -0.038800; -0.022800 x[0] - 0.043800 x[1] + 0.096400 x[2] + y_1[2] = -0.074535; -0.157266 x[0] - 0.739638 x[1] - 0.654372 x[2] + t_1 = 0.024115.\n\nConic block 2: 0.270100 x[0] - 0.296300 x[1] + 0.015900 x[2] + y_2[0] = -0.210258; -0.253900 x[0] - 0.291500 x[1] + 0.154500 x[2] + y_2[1] = -0.258778; -0.116600 x[0] - 0.221800 x[1] + 0.121000 x[2] + y_2[2] = -0.097023; 0.075800 x[0] - 0.059300 x[1] - 0.112900 x[2] + t_2 = 1.129784.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nConic constraints will define the feasible region for the optimization problem. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nThe solver will be requested to find the optimal solution that satisfies all given conditions.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739010000,
+        "difficulty": "D2",
+        "semantic_variant": "free_t_squared",
+        "modeling_focus": "variable_domains",
+        "n": 3,
+        "c": [
+          0.3082,
+          1.4495,
+          1.2824
+        ],
+        "A_eq": [
+          [
+            0.33,
+            0.5764,
+            -0.8799
+          ]
+        ],
+        "b_eq": [
+          0.611117
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.5663,
+              -0.5455,
+              0.1248
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.9525,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0795,
+                0.0067,
+                0.06
+              ],
+              [
+                0.0524,
+                0.0651,
+                0.068
+              ],
+              [
+                0.0228,
+                0.0438,
+                -0.0964
+              ]
+            ],
+            "d": [
+              -0.120188,
+              -0.0388,
+              -0.074535
+            ],
+            "a": [
+              0.157266,
+              0.739638,
+              0.654372
+            ],
+            "beta": 0.024115,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                -0.2701,
+                0.2963,
+                -0.0159
+              ],
+              [
+                0.2539,
+                0.2915,
+                -0.1545
+              ],
+              [
+                0.1166,
+                0.2218,
+                -0.121
+              ]
+            ],
+            "d": [
+              -0.210258,
+              -0.258778,
+              -0.097023
+            ],
+            "a": [
+              -0.0758,
+              0.0593,
+              0.1129
+            ],
+            "beta": 1.129784,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.5663,
+            0.5455,
+            -0.1248
+          ],
+          "bounding_radius": 2.9525,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": 0.019069935927776782,
+            "x": [
+              1.5394689638478738,
+              -0.133275746304851,
+              -0.2044691238780851
+            ],
+            "cones": [
+              {
+                "y": [
+                  0.9731689638478803,
+                  -0.6787757463048688,
+                  -0.07966912387806561
+                ],
+                "t": 2.9525
+              },
+              {
+                "y": [
+                  -0.010961312306755304,
+                  0.019288022197007357,
+                  -0.025561761769950477
+                ],
+                "t": 0.03384645009191538
+              },
+              {
+                "y": [
+                  -0.6623071116957794,
+                  0.12483376951227201,
+                  0.0776592846434931
+                ],
+                "t": 0.9821044366986174
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -4.922923454312169,
+            "x": [
+              -0.28056896561347444,
+              -1.6644391846931685,
+              -1.8900869470503343
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.8468689656134745,
+                  -2.2099391846931686,
+                  -1.7652869470503343
+                ],
+                "t": 2.9525
+              },
+              {
+                "y": [
+                  -0.26705019212673553,
+                  -0.2903827171210941,
+                  0.02836997299010422
+                ],
+                "t": -2.4879114043494757
+              },
+              {
+                "y": [
+                  -0.5975972703542862,
+                  -0.5231800493880432,
+                  -0.2702094319623855
+                ],
+                "t": 0.8389590676192135
+              }
+            ]
+          },
+          "semantic_objective_gap": 4.941993390239946
+        }
+      }
+    }
+  },
+  {
+    "id": "dev_math_socp_D2_011__original",
+    "domain": "socp",
+    "level": "D2",
+    "split": "dev",
+    "package": {
+      "question": "This problem involves optimizing a function subject to certain conditions.\n\nThe problem will include decision variables that are yet to be defined. The task is a second-order cone optimization model. The primary decision vector has 3 components, x[0] through x[2]. For each of the 3 conic blocks, introduce an auxiliary vector y_k and a scalar threshold t_k.\n\nThe primary variables and all y components are unrestricted continuous variables. Each scalar threshold t_k is a nonnegative continuous variable.\n\nThe goal is to minimize an objective function subject to given constraints. The objective is to minimize the following linear expression: 0.141900 x[0] + 1.562500 x[1] - 0.098500 x[2].\n\nThere will be specific equality constraints that must be satisfied. The primary vector must satisfy these linear equalities: (1) 0.833700 x[0] - 0.721700 x[1] + 0.331900 x[2] = -0.413652.\n\nSome of the constraints will be affine in nature, linking different variables. The following is the complete list of affine equalities connecting auxiliary variables to x.\n\nConic block 0: -1.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + y_0[0] = -0.102600; 0.000000 x[0] - 1.000000 x[1] + 0.000000 x[2] + y_0[1] = -0.561400; 0.000000 x[0] + 0.000000 x[1] - 1.000000 x[2] + y_0[2] = 0.283300; 0.000000 x[0] + 0.000000 x[1] + 0.000000 x[2] + t_0 = 2.799900.\n\nConic block 1: -0.008100 x[0] - 0.068900 x[1] - 0.011900 x[2] + y_1[0] = -0.084640; 0.076700 x[0] - 0.017800 x[1] + 0.015200 x[2] + y_1[1] = -0.020530; -0.059900 x[0] + 0.085000 x[1] + 0.014500 x[2] + y_1[2] = -0.002335; -0.090266 x[0] - 0.993945 x[1] + 0.062658 x[2] + t_1 = -0.170708.\n\nConic block 2: -0.057100 x[0] - 0.191400 x[1] + 0.132000 x[2] + y_2[0] = -0.351906; -0.041500 x[0] + 0.232700 x[1] + 0.082700 x[2] + y_2[1] = -0.011249; -0.065700 x[0] - 0.114000 x[1] - 0.185700 x[2] + y_2[2] = -0.189432; -0.264700 x[0] - 0.256900 x[1] - 0.074600 x[2] + y_2[3] = 0.073052; 0.169100 x[0] + 0.179700 x[1] + 0.049700 x[2] + t_2 = 1.386989.\n\nFor every cone k, the displayed quadratic requirement is sum_j y_k[j]^2 - t_k^2 <= 0.\n\nThe problem will incorporate a conic constraint involving a squared cone. Interpret the complete statement as the intended standard convex SOCP, formulate the mathematical model, implement it with gurobipy, and report the minimum objective.\n\nPlease define all necessary variables and input them into the solver.",
+      "instance": {
+        "schema_version": "socp_semantic_ir_v1",
+        "environment_id": "socp_semantic_ambiguity_internalization_v1",
+        "seed": 993739011000,
+        "difficulty": "D2",
+        "semantic_variant": "explicit_t_nonnegative_squared",
+        "modeling_focus": "end_to_end",
+        "n": 3,
+        "c": [
+          0.1419,
+          1.5625,
+          -0.0985
+        ],
+        "A_eq": [
+          [
+            0.8337,
+            -0.7217,
+            0.3319
+          ]
+        ],
+        "b_eq": [
+          -0.413652
+        ],
+        "cones": [
+          {
+            "B": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "d": [
+              -0.1026,
+              -0.5614,
+              0.2833
+            ],
+            "a": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "beta": 2.7999,
+            "role": "bounding_cone"
+          },
+          {
+            "B": [
+              [
+                0.0081,
+                0.0689,
+                0.0119
+              ],
+              [
+                -0.0767,
+                0.0178,
+                -0.0152
+              ],
+              [
+                0.0599,
+                -0.085,
+                -0.0145
+              ]
+            ],
+            "d": [
+              -0.08464,
+              -0.02053,
+              -0.002335
+            ],
+            "a": [
+              0.090266,
+              0.993945,
+              -0.062658
+            ],
+            "beta": -0.170708,
+            "role": "sign_sensitive_cone"
+          },
+          {
+            "B": [
+              [
+                0.0571,
+                0.1914,
+                -0.132
+              ],
+              [
+                0.0415,
+                -0.2327,
+                -0.0827
+              ],
+              [
+                0.0657,
+                0.114,
+                0.1857
+              ],
+              [
+                0.2647,
+                0.2569,
+                0.0746
+              ]
+            ],
+            "d": [
+              -0.351906,
+              -0.011249,
+              -0.189432,
+              0.073052
+            ],
+            "a": [
+              -0.1691,
+              -0.1797,
+              -0.0497
+            ],
+            "beta": 1.386989,
+            "role": "dense_cone"
+          }
+        ],
+        "construction": {
+          "center": [
+            0.1026,
+            0.5614,
+            -0.2833
+          ],
+          "bounding_radius": 2.7999,
+          "external_values_used": false
+        },
+        "oracle": {
+          "canonical_standard_socp": {
+            "status": "optimal",
+            "objective": 0.39103461959646657,
+            "x": [
+              -0.15406411187246877,
+              0.2434540603509386,
+              -0.32994261698302846
+            ],
+            "cones": [
+              {
+                "y": [
+                  -0.2566641118725452,
+                  -0.31794593964910983,
+                  -0.0466426169830264
+                ],
+                "t": 2.7999
+              },
+              {
+                "y": [
+                  -0.07304025168999376,
+                  0.0006353274330090834,
+                  -0.02747286748469373
+                ],
+                "t": 0.07803873938799859
+              },
+              {
+                "y": [
+                  -0.2705535281949827,
+                  -0.047008166061862394,
+                  -0.23307059324376941,
+                  0.0702008584645759
+                ],
+                "t": 1.3856906947366343
+              }
+            ]
+          },
+          "literal_free_t_squared": {
+            "status": "optimal",
+            "objective": -2.679482839354469,
+            "x": [
+              -1.6334634572388291,
+              -1.6066709324167467,
+              -0.6368422043541859
+            ],
+            "cones": [
+              {
+                "y": [
+                  -1.7360634572388292,
+                  -2.1680709324167466,
+                  -0.35354220435418593
+                ],
+                "t": 2.7999
+              },
+              {
+                "y": [
+                  -0.21614910347896318,
+                  0.08583790607938374,
+                  0.0456217801299533
+                ],
+                "t": -1.875193493511659
+              },
+              {
+                "y": [
+                  -0.66863040889815,
+                  0.3475014427980566,
+                  -0.5981726327846726,
+                  -0.8195879681138025
+                ],
+                "t": 1.9835774947307783
+              }
+            ]
+          },
+          "semantic_objective_gap": 3.0705174589509356
+        }
+      }
+    }
+  }
+]

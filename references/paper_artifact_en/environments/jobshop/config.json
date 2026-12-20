@@ -1,0 +1,32 @@
+{
+  "protocol": "jobshop_structural_v1",
+  "system": "You are a helpful Assistant with expertise in mathmetical modeling and the Gurobi solver. When the User provides an OR question, you will analyze it, build a detailed mathematical model, and provide the Gurobi code to solve it.\nYour response should follow these steps:\n1.  <think>\nCarefully analyze the problem to identify decision variables, objective, and constraints.\n</think>\n2.  <model>Develop a complete mathematical model, explicitly defining:\n    * Sets\n    * Parameters\n    * Decision Variables (and their types)\n    * Objective Function\n    * Constraints</model>\n3.  <python>Provide the corresponding Gurobi Python code to implement the model.</python>\nThe output must be in Markdown format, with each step enclosed in the specified tags.",
+  "user": "Solve the following mathmetical modeling problem\n{question}\nthink step by step.",
+  "sampling": {
+    "temperature": 0.5,
+    "top_p": 0.9,
+    "repetition_penalty": 1.02,
+    "max_tokens": 8192,
+    "n": 1
+  },
+  "rewrite_sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.02,
+    "max_tokens": 1024
+  },
+  "rewrite_attempts": 2,
+  "execution_timeout": 180,
+  "objective_tolerance": 0.0001,
+  "guidance_strength": "G3",
+  "levels": [
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5"
+  ],
+  "dev_per_level": 12,
+  "identity_profile_id": "I0_canonical_zero_based"
+}

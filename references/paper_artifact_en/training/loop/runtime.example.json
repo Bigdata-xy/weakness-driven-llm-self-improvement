@@ -1,0 +1,14 @@
+{
+  "base_model": "/absolute/path/to/local/base-model",
+  "python": "/absolute/path/to/python",
+  "output": "/absolute/path/to/new-run",
+  "devices": [0, 1, 2, 3],
+  "port": 8900,
+  "gpu_memory_utilization": 0.9,
+  "service_start_timeout": 600,
+  "registries": {
+    "jobshop": "/absolute/path/to/jobshop_registry.json",
+    "inventory": "/absolute/path/to/inventory_registry.json",
+    "socp": "/absolute/path/to/socp_registry.json"
+  }
+}

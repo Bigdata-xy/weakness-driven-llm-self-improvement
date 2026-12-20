@@ -1,0 +1,64 @@
+{
+  "protocol": "tsp_structural_v1",
+  "at": "2026-09-25T03:33:31.164325+00:00",
+  "tests_run": 27,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "cli_checks": [
+    {
+      "command": "solve",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "verify",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "demo-probe",
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "command": "demo",
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "python_version": "3.12.12",
+  "gurobi_version": [
+    13,
+    0,
+    2
+  ],
+  "synthetic_probe_observations": 72,
+  "dev_instances": 36,
+  "test_data_kind": "synthetic_labels_and_handwritten_programs",
+  "new_model_inference": false,
+  "real_solver_execution": true,
+  "files_sha256": {
+    "README.md": "393a920ccaeceefcd5c3e0ae14ff9eeafaa5c0ba1981bc1b5a9e253a2fe42d92",
+    "__init__.py": "8ff30b1751439b2ce4c2f83ad4ded46b7b33c288d0462f8a133aab5c5f3fd174",
+    "client.py": "ac03c79067beaa5a727f854627a294a256c9cabf5143ba40a6a0eac3a8f8cb37",
+    "config.json": "3193fd07a17b80bf9ec355893307aaa858fd8c3995cee638473d2e8d600fad3b",
+    "core.py": "f4fd90a36f1a599af06ee910a9cbaca3b783c2bafd1e6303b83d7cb61745592b",
+    "environment.py": "f919fad8f31b42df235478f6bdc681ba555c8d6abfbe36661f1c3bac6b017722",
+    "examples.py": "ef4cc9484c16838844dbf6fceb41bdb55818434e46f59b9b762d0d0d0195fa26",
+    "execution.py": "5aa82d617dfd8db080ceb371f92b05e73acec8a9f98d40f759ef44aa085f818b",
+    "fixtures/dev.json": "de33c8ec3f63b81bd5b105954bb373c76025f560715233b64ce230c98d61a10e",
+    "raw_execution.py": "6fb3c010a1f7541853c96cef0800db3be04e68ac39a7283555957a350cfda35a",
+    "requirements.txt": "9401248abbf76e319d0ada68ec58a5e35ee96a306b77b56b13384d4e8899ace5",
+    "run.py": "91d3246bc452ecb92300bca0f69b03e3a95315b1ec78dba368a1c54152ea19e2",
+    "run_checks.py": "075a60847e6086b0ed9730fc3356b7eeb2b9610ccd27d7d618c5f55f4205d0df",
+    "test_environment.py": "bdde6b60d123235e986d459146fab12a02fc70479fefe4838a132f0c0f619903"
+  },
+  "detached_copy_test": {
+    "passed": true,
+    "pythonpath_cleared": true,
+    "source_tree_outside_working_directory": true,
+    "only_tsp_directory_copied": true
+  }
+}

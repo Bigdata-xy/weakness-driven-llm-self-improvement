@@ -1,0 +1,14 @@
+{
+  "protocol": "recoverability_allocation_v1",
+  "budget": 128,
+  "epsilon": 0.2,
+  "metric_policy": "plain_execution_aux_joint",
+  "seed": 42,
+  "dev_per_level": 12,
+  "levels": {
+    "jobshop": ["D0", "D1", "D2", "D3", "D4", "D5"],
+    "inventory": ["D0", "D1", "D2", "D3"],
+    "socp": ["D1", "D2", "D3", "D4"],
+    "tsp": ["N4", "N5", "N6"]
+  }
+}

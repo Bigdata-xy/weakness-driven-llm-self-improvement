@@ -1,0 +1,49 @@
+{
+  "schema_version": "job_shop_data_representation_v1_6",
+  "selection_owner": "deterministic_surface_renderer",
+  "axis_relation": "R is surface serialization diversity inside E, not a new curriculum axis",
+  "profiles": {
+    "R12_longform_pairs": {
+      "name": "scheduling_longform_explicit_pairs",
+      "description": "Verbose job-by-job duration and precedence prose followed by explicitly named conflict pairs."
+    },
+    "R13_natural_jobs": {
+      "name": "scheduling_natural_job_paragraphs",
+      "description": "Job counts, operation counts, durations, and optional machine assignments are expressed in natural prose."
+    },
+    "R14_machine_assignments": {
+      "name": "scheduling_natural_machine_groups",
+      "description": "Durations and complete fixed-machine groups are expressed as natural-language statements rather than tuple records."
+    }
+  },
+  "exposure_profile_mix": {
+    "EB": [
+      "R13_natural_jobs",
+      "R14_machine_assignments"
+    ]
+  },
+  "explicit_pair_profile_mix": {
+    "EB": [
+      "R12_longform_pairs",
+      "R13_natural_jobs"
+    ]
+  },
+  "scheduling_narrative_pair_profile_mix": {
+    "EB": [
+      "R12_longform_pairs",
+      "R13_natural_jobs"
+    ]
+  },
+  "scheduling_machine_profile_mix": {
+    "EB": [
+      "R14_machine_assignments",
+      "R13_natural_jobs"
+    ]
+  },
+  "invariants": [
+    "All representations serialize exactly the same canonical operations, numeric durations and authoritative conflict payload.",
+    "The representation profile never changes D, E, the oracle or the mathematical answer.",
+    "Field order and container shape vary so generated code cannot rely on one memorized tuple schema.",
+    "Operation order inside every job remains explicit or positionally unambiguous."
+  ]
+}

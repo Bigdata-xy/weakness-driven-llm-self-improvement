@@ -1,0 +1,45 @@
+{
+  "schema_version": "job_shop_fixed_surface_v1_7",
+  "axis_id": "E",
+  "axis_active": false,
+  "selection_owner": "fixed_surface_renderer",
+  "levels": {
+    "EB": {
+      "rank": 0,
+      "name": "fixed_natural_language_surface",
+      "zh_name": "Fixed natural-language surface",
+      "description": "Generates explicit, long-form natural-language Job-shop questions describing operations, precedence, machine capacity, and the makespan-minimization objective.",
+      "target_character_range": [
+        2082,
+        6006
+      ],
+      "target_character_median": 3024,
+      "required_cues": [
+        "makespan",
+        "start time",
+        "binary",
+        "shared machine",
+        "precedence"
+      ],
+      "block_order": [
+        "context",
+        "operation_data",
+        "precedence",
+        "machine_capacity",
+        "objective"
+      ],
+      "hides": [
+        "oracle objective",
+        "oracle schedule",
+        "reference code",
+        "canonical IR"
+      ]
+    }
+  },
+  "hard_rules": [
+    "EB is fixed and is not a curriculum dimension.",
+    "D owns structural difficulty and F owns localized compiler defects.",
+    "Every EB question uses long-form natural language with explicit start-time, binary-order, precedence, capacity and makespan semantics.",
+    "Protected text, parameters, answers and trajectories must not be copied into generated instances."
+  ]
+}

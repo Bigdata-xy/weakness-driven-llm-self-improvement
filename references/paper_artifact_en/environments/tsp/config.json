@@ -1,0 +1,28 @@
+{
+  "sampling": {
+    "temperature": 0.5,
+    "top_p": 0.9,
+    "repetition_penalty": 1.02,
+    "max_tokens": 8192,
+    "n": 1
+  },
+  "rewrite_sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.02,
+    "max_tokens": 1024
+  },
+  "protocol": "tsp_structural_v1",
+  "rewrite_attempts": 2,
+  "execution_timeout": 120,
+  "objective_tolerance": 0.0001,
+  "system": "You are a helpful Assistant with expertise in mathmetical modeling and the Gurobi solver. When the User provides an OR question, you will analyze it, build a detailed mathematical model, and provide the Gurobi code to solve it.\nYour response should follow these steps:\n1.  <think>\nCarefully analyze the problem to identify decision variables, objective, and constraints.\n</think>\n2.  <model>Develop a complete mathematical model, explicitly defining:\n    * Sets\n    * Parameters\n    * Decision Variables (and their types)\n    * Objective Function\n    * Constraints</model>\n3.  <python>Provide the corresponding Gurobi Python code to implement the model.</python>\nThe output must be in Markdown format, with each step enclosed in the specified tags.",
+  "user": "Solve the following mathmetical modeling problem\n{question}\nthink step by step.",
+  "guidance": "[Private answer-free TSP relation assistance; do not mention this assistance in the response.]\nThe selected travel arcs must form one Hamiltonian cycle containing every city. One incoming\nand one outgoing arc per city are necessary but are not sufficient: those degree equations alone\nallow two or more disconnected subtours. Explicitly add a global subtour-elimination mechanism\nand audit that all cities belong to the same closed route. The instance has {city_count} cities.\nDo not use or guess an optimal value or an optimal tour; derive them only by solving the model.\nUse an answer-free MTZ relationship ledger. Choose the first listed city as a depot. Create binary\nx[i,j] for every ordered pair i != j. Add exactly one outgoing and one incoming equation for every\ncity. For every non-depot city create an order variable u[i] with bounds 1 through n-1. For every\nordered pair of distinct non-depot cities add u[i] - u[j] + n*x[i,j] <= n-1. Minimize the complete\narc-cost sum and optimize the same model object. These MTZ rows are the relation family that turns\nthe degree-only cycle cover into one global tour.\nUse this control-flow scaffold without copying any optimum: define cities and the complete cost\ndictionary from the question; create x for all i != j; create u only for cities[1:]; add the two\ndegree loops; add the MTZ nested loop only over cities[1:] with i != j; set the minimization\nobjective; optimize; and print `Just print the best solution:` followed by model.ObjVal. Preserve\nyour normal <think>/<model>/<python> response style. Before returning, verify that the code does\nnot stop after the degree equations and that MTZ is added before optimize(). If an undirected\npairwise cost is stated to apply \"in either direction\", explicitly populate both c[i,j] and c[j,i]\nbefore creating variables; an upper-triangle dictionary alone is not a complete directed arc set.",
+  "levels": [
+    "N4",
+    "N5",
+    "N6"
+  ],
+  "dev_per_level": 12
+}

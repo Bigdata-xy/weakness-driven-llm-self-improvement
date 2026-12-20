@@ -1,0 +1,62 @@
+{
+  "schema_version": "job_shop_conflict_payload_modes_v1_6",
+  "selection_owner": "round_allocation_script",
+  "axis_relation": "P is a mathematical-input representation mode inside the environment, not a new curriculum or guidance axis",
+  "modes": {
+    "P0_machine_groups": {
+      "rank": 0,
+      "name": "complete_machine_groups",
+      "description": "Every operation has a fixed machine and all unordered pairs inside each machine group are conflicts.",
+      "machine_ids_visible": true,
+      "explicit_pairs_are_truth": false,
+      "big_m_policy": "sum_processing_times"
+    },
+    "P1_explicit_pairs": {
+      "rank": 1,
+      "name": "explicit_conflict_graph",
+      "description": "The mathematical input directly enumerates unique conflict pairs; a complete machine clique cannot be assumed.",
+      "machine_ids_visible": false,
+      "explicit_pairs_are_truth": true,
+      "big_m_policy": "sum_processing_times"
+    },
+    "P2_hybrid_consistent": {
+      "rank": 2,
+      "name": "machine_groups_and_verified_pairs",
+      "description": "Both machine assignments and the exactly equivalent derived pair set are supplied.",
+      "machine_ids_visible": true,
+      "explicit_pairs_are_truth": true,
+      "big_m_policy": "sum_processing_times"
+    },
+    "P3_prose_pairs": {
+      "rank": 3,
+      "name": "scheduling_style_explicit_pairs",
+      "description": "Operations and durations are followed by an explicit conflict-pair list and a stated safe constant of 100000, without recoverable machine IDs.",
+      "machine_ids_visible": false,
+      "explicit_pairs_are_truth": true,
+      "big_m_policy": "fixed_100000"
+    },
+    "P4_narrative_pairs": {
+      "rank": 4,
+      "name": "scheduling_natural_language_conflict_graph",
+      "description": "The complete sparse conflict graph is stated as natural-language shared-machine facts using Operation o of Job j names; no Jx_Oy pair list is exposed.",
+      "machine_ids_visible": false,
+      "explicit_pairs_are_truth": true,
+      "big_m_policy": "fixed_100000"
+    },
+    "P5_machine_groups": {
+      "rank": 5,
+      "name": "scheduling_natural_machine_groups",
+      "description": "Complete fixed-machine assignments are stated in natural-language prose and the solver must enumerate every unordered pair within each machine group.",
+      "machine_ids_visible": true,
+      "explicit_pairs_are_truth": false,
+      "big_m_policy": "fixed_100000"
+    }
+  },
+  "invariants": [
+    "Every operation uses the stable key J{job}_O{operation}.",
+    "Explicit conflict pairs are unique unordered pairs and never self-pairs.",
+    "Each pair carries the two directional lags used by the disjunction.",
+    "P1, P3, and P4 must not reconstruct complete machine cliques that were not stated.",
+    "P2 explicit pairs must exactly equal the complete pairs derived from its machine groups."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "probe_dataset_v2",
+  "file": "questions.jsonl",
+  "count": 627,
+  "type_counts": {
+    "job_shop": 160,
+    "symmetric_closed_tsp": 187,
+    "inventory_transfer": 144,
+    "socp": 136
+  },
+  "sha256": "717243dfe79d82c2075ee4dc22fd96451bc0715a73ead102eb1494bea1529aa2",
+  "fields": ["id", "instruction", "question", "answer"],
+  "id_range": [1, 627],
+  "answer_semantics": "reference_optimal_objective_value",
+  "contains_reference_answers": true,
+  "contains_model_responses": false,
+  "role": "environment_discovery_probe",
+  "separate_from_environment_dev": true
+}

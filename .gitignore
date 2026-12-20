@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Logs, caches & temporary outputs
+*.log
+logs/
+outputs/
+cache/
+.env
+*.local
